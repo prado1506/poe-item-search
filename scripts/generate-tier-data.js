@@ -5,6 +5,8 @@ import path from 'path';
 
 const MODS_PATH = 'tests/fixtures/mods.json';
 const OUTPUT_PATH = 'src/data/tiers.json';
+// Hand-maintained stats. Generated data wins per item class; everything else is kept.
+const MANUAL_PATH = 'scripts/manual-tiers.json';
 
 // Stat IDs we care about (trade API ID -> game data stat pattern)
 const STAT_WHITELIST = {
@@ -12,6 +14,16 @@ const STAT_WHITELIST = {
   'explicit.stat_3032590688': { pattern: 'attack_minimum_added_physical_damage', name: 'Physical Damage to Attacks' },
   'explicit.stat_1573130764': { pattern: 'attack_minimum_added_fire_damage', name: 'Fire Damage to Attacks' },
   'explicit.stat_4067062424': { pattern: 'attack_minimum_added_cold_damage', name: 'Cold Damage to Attacks' },
+  'explicit.stat_1754445556': { pattern: 'attack_minimum_added_lightning_damage', name: 'Lightning Damage to Attacks' },
+
+  // Speed, critical and rarity
+  'explicit.stat_2891184298': { pattern: 'base_cast_speed_+%', name: 'Increased Cast Speed' },
+  'explicit.stat_681332047': { pattern: 'attack_speed_+%', name: 'Increased Attack Speed' },
+  'explicit.stat_587431675': { pattern: 'critical_strike_chance_+%', name: 'Increased Critical Hit Chance' },
+  'explicit.stat_3917489142': { pattern: 'base_item_found_rarity_+%', name: 'Increased Rarity of Items found' },
+
+  // Global evasion (local armour rolls use another stat ID)
+  'explicit.stat_2144192055': { pattern: 'base_evasion_rating', name: '# to Evasion Rating' },
 
   // Resistances
   'explicit.stat_3372524247': { pattern: 'base_fire_damage_resistance_%', name: 'Fire Resistance' },
@@ -46,12 +58,15 @@ const STAT_WHITELIST = {
 // Item classes we care about (trade API names)
 const ITEM_CLASSES = ['Gloves', 'Boots', 'Body Armours', 'Helmets', 'Rings', 'Amulets', 'Belts', 'Quivers'];
 
+// Armour bases carry their attribute tag and the generic armour tag besides their class.
+const ARMOUR_TAGS = ['str_armour', 'dex_armour', 'int_armour', 'str_dex_armour', 'str_int_armour', 'dex_int_armour', 'str_dex_int_armour', 'armour'];
+
 // Map item class to spawn_weight tags
 const CLASS_TO_TAGS = {
-  'Gloves': ['gloves'],
-  'Boots': ['boots'],
-  'Body Armours': ['body_armour'],
-  'Helmets': ['helmet'],
+  'Gloves': ['gloves', ...ARMOUR_TAGS],
+  'Boots': ['boots', ...ARMOUR_TAGS],
+  'Body Armours': ['body_armour', ...ARMOUR_TAGS],
+  'Helmets': ['helmet', ...ARMOUR_TAGS],
   'Rings': ['ring'],
   'Amulets': ['amulet'],
   'Belts': ['belt'],
@@ -65,10 +80,10 @@ function findModsByStatPattern(mods, pattern) {
     if (!mod.stats) continue;
 
     const hasMatchingStat = mod.stats.some(stat =>
-      stat.id && stat.id.includes(pattern)
+      stat.id === pattern
     );
 
-    if (hasMatchingStat) {
+    if (mod.domain === 'item' && hasMatchingStat) {
       matches.push({ modId, ...mod });
     }
   }
@@ -80,10 +95,11 @@ function canSpawnOnClass(mod, itemClass) {
   const tags = CLASS_TO_TAGS[itemClass];
   if (!tags || !mod.spawn_weights) return false;
 
+  // The first tag an item has decides, so "gloves: 0" overrides a later "armour: 1".
+  const [classTag, ...sharedTags] = tags;
   for (const sw of mod.spawn_weights) {
-    if (tags.includes(sw.tag) && sw.weight > 0) {
-      return true;
-    }
+    if (sw.tag === classTag) return sw.weight > 0;
+    if (sharedTags.includes(sw.tag) && sw.weight > 0) return true;
   }
   return false;
 }
@@ -185,6 +201,11 @@ function buildTiersForStat(mods, statConfig, itemClasses) {
 
     if (applicableMods.length === 0) continue;
 
+    // Prefix and suffix families can share a stat; the picker needs one descending list.
+    applicableMods.sort((a, b) =>
+      calculateAvgMin(b.stats, statConfig.pattern) - calculateAvgMin(a.stats, statConfig.pattern)
+    );
+
     tiersByClass[itemClass] = applicableMods.map((mod, index) => {
       const values = getStatValues(mod.stats, statConfig.pattern);
       return {
@@ -234,6 +255,16 @@ async function main() {
     } else {
       console.log(`  -> No tiers found (skipping)`);
     }
+  }
+
+  const manual = JSON.parse(fs.readFileSync(MANUAL_PATH, 'utf-8'));
+  for (const [statId, entry] of Object.entries(manual)) {
+    output[statId] = {
+      text: entry.text,
+      tiers: { ...output[statId]?.tiers, ...Object.fromEntries(
+        Object.entries(entry.tiers).filter(([itemClass]) => !output[statId]?.tiers[itemClass])
+      ) },
+    };
   }
 
   // Write output

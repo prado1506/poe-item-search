@@ -43,6 +43,7 @@ export const ITEM_CLASS_TO_CATEGORY = {
 
   // Weapons - Special
   "Talismans": "weapon.talisman",
+  "Traps": "weapon.trap",
   "Fishing Rods": "weapon.rod",
 
   // Armour
@@ -52,6 +53,9 @@ export const ITEM_CLASS_TO_CATEGORY = {
   "Boots": "armour.boots",
   "Quivers": "armour.quiver",
   "Shields": "armour.shield",
+  "Tower Shields": "armour.towershield",
+  "Crest Shields": "armour.crestshield",
+  "Targes": "armour.targe",
   "Foci": "armour.focus",
   "Bucklers": "armour.buckler",
 
@@ -61,6 +65,7 @@ export const ITEM_CLASS_TO_CATEGORY = {
   "Rings": "accessory.ring",
 
   // Flasks
+  "Charms": "flask.charm",
   "Life Flasks": "flask.life",
   "Mana Flasks": "flask.mana",
 
@@ -78,12 +83,16 @@ export const ITEM_CLASS_TO_CATEGORY = {
   "Tablets": "map.tablet",
   "Map Fragments": "map.fragment",
   "Expedition Logbooks": "map.logbook",
+  "Expedition Logbook": "map.logbook",
+  "Pinnacle Keys": "map.bosskey",
   "Breachstones": "map.breachstone",
   "Inscribed Ultimatum": "map.ultimatum",
 
   // Currency
   "Runes": "currency.rune",
   "Soul Cores": "currency.soulcore",
+  "Augment": "currency.socketable",
+  "Omen": "currency.omen",
 
   // Divination Cards
   "Divination Cards": "card",
@@ -114,6 +123,7 @@ const CATEGORY_TEXT_TO_ITEM_CLASS = {
   "Sceptre": "Sceptres",
   "Staff": "Staves",
   "Talisman": "Talismans",
+  "Trap": "Traps",
   "Fishing Rod": "Fishing Rods",
   "Helmet": "Helmets",
   "Body Armour": "Body Armours",
@@ -121,11 +131,16 @@ const CATEGORY_TEXT_TO_ITEM_CLASS = {
   "Boots": "Boots",
   "Quiver": "Quivers",
   "Shield": "Shields",
+  "Any Shield": "Shields",
+  "Tower Shield": "Tower Shields",
+  "Crest Shield": "Crest Shields",
+  "Targe": "Targes",
   "Focus": "Foci",
   "Buckler": "Bucklers",
   "Amulet": "Amulets",
   "Belt": "Belts",
   "Ring": "Rings",
+  "Charm": "Charms",
   "Life Flask": "Life Flasks",
   "Mana Flask": "Mana Flasks",
   "Skill Gem": "Skill Gems",
@@ -136,10 +151,13 @@ const CATEGORY_TEXT_TO_ITEM_CLASS = {
   "Tablet": "Tablet",
   "Map Fragment": "Map Fragments",
   "Logbook": "Expedition Logbooks",
+  "Pinnacle Key": "Pinnacle Keys",
   "Breachstone": "Breachstones",
   "Ultimatum Key": "Inscribed Ultimatum",
   "Rune": "Runes",
   "Soul Core": "Soul Cores",
+  "Any Augment": "Augment",
+  "Omen": "Omen",
   "Divination Card": "Divination Cards",
   "Relic": "Relics",
 };

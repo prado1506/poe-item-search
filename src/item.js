@@ -1,5 +1,5 @@
 import { addRegexToStats } from "./stat.js";
-import { buildTypeFilters } from "./itemClass.js";
+import { buildTypeFilters, getCategoryFromItemText } from "./itemClass.js";
 import { normalizeItemText } from "./itemNormalizer.js";
 import { buildPropertyFilters } from "./itemProperties.js";
 
@@ -48,7 +48,10 @@ export function getSearchQuery(item, stats, { poe2 = true } = {}) {
     };
   }
 
-  const matched = matchStatsOnItem(item, regexStats);
+  const allMatched = matchStatsOnItem(item, regexStats);
+  // Stats whose text belongs to several API ids are searched as "any of these".
+  const matched = allMatched.filter((stat) => !stat.alternativeIds);
+  const ambiguousStats = allMatched.filter((stat) => stat.alternativeIds);
 
   // ✨ NOVO: Detectar runas
   const runeStats = matched.filter(stat =>
@@ -321,7 +324,7 @@ export function getSearchQuery(item, stats, { poe2 = true } = {}) {
       totalWeight += adjustedValue;
       resistanceFilters.push({
         id: normalizeStatIdToExplicit(stat.id),
-        value: { weight: 1, min: value },
+        value: { weight: multiplier, min: value },
         disabled: false,
       });
     });
@@ -365,7 +368,7 @@ export function getSearchQuery(item, stats, { poe2 = true } = {}) {
 
       attributeFilters.push({
         id: normalizeStatIdToExplicit(stat.id),
-        value: { weight: 1, min: value },
+        value: { weight: attributeCount, min: value },
         disabled: false,
       });
     });
@@ -504,6 +507,18 @@ export function getSearchQuery(item, stats, { poe2 = true } = {}) {
     });
   }
 
+  ambiguousStats.forEach((stat) => {
+    const isRune = stat.type === "augment";
+    statsArray.push({
+      type: "count",
+      filters: [stat.id, ...stat.alternativeIds].map((id) => ({
+        id: isRune ? normalizeStatIdToRune(id) : normalizeStatIdToExplicit(id),
+        ...(stat.value && { value: stat.value }),
+      })),
+      value: { min: 1 },
+    });
+  });
+
   query.stats = statsArray;
   console.log("[PoE Search] query.stats =", JSON.stringify(statsArray, null, 2));
   console.log("[PoE Search] query =", JSON.stringify(query, null, 2));
@@ -609,6 +624,12 @@ function extractEquipmentStats(item) {
     equipment.es = { min: parseInt(energyShieldMatch[1], 10) };
   }
 
+  // Runic Ward
+  const wardMatch = item.match(/^Runic Ward: (\d+)/m);
+  if (wardMatch) {
+    equipment.ward = { min: parseInt(wardMatch[1], 10) };
+  }
+
   // Attacks per Second (para cálculos)
   const apsMatch = item.match(/^Attacks per Second: ([0-9]+(?:\.[0-9]+)?)/m);
   let aps = 0;
@@ -627,9 +648,10 @@ function extractEquipmentStats(item) {
   // ============================================
   // Elemental Damage (para EDPS)
   // ============================================
-  const elementalLineMatch = item.match(/^Elemental Damage: (.+)$/m);
-  if (elementalLineMatch) {
-    const elementalLine = elementalLineMatch[1];
+  // A single element is shown on its own line instead of "Elemental Damage".
+  const elementalLines = [...item.matchAll(/^(?:Elemental|Fire|Cold|Lightning) Damage: (.+)$/gm)];
+  if (elementalLines.length > 0) {
+    const elementalLine = elementalLines.map((match) => match[1]).join(",");
     const parts = elementalLine.split(",").map(p => p.trim());
 
     const nums = [];
@@ -739,16 +761,48 @@ export function matchStatsOnItem(item, stats) {
           matched.push({
             ...entry,
             text: stripTag(entry.text, entry.type),
-            ...(statValue !== undefined && { value: { [entry.valueBound ?? "min"]: statValue } }),
+            ...(statValue !== undefined && { value: { [(multiplier === -1 && entry.reducedBound) || (entry.valueBound ?? "min")]: statValue } }),
           });
         }
       }
     }
   }
 
-  return matched.filter(
-    (entry, index, self) =>
-      index ===
-      self.findIndex((e) => e.text === entry.text && e.type === entry.type)
-  );
+  return resolveSameTextStats(matched, getCategoryFromItemText(normalizedItem));
+}
+
+// Item text never says whether a modifier is local, but the API has separate
+// stats for both. Local modifiers only exist on the item kinds listed here.
+const LOCAL_STAT_CATEGORIES = [
+  [/^#(?:% increased| to(?: maximum)?) (?:Armour|Evasion Rating|Energy Shield) \(Local\)$/, /^armour\.(?!quiver)/],
+  [/^#% increased Block chance \(Local\)$/, /^armour\.(?:shield|buckler|towershield|targe|crestshield)$/],
+  [/^#(?:% increased Attack Speed| to Accuracy Rating) \(Local\)$/, /^weapon\./],
+];
+const LOCAL_SUFFIX = " (Local)";
+
+function isLocalStatForCategory(text, category) {
+  return LOCAL_STAT_CATEGORIES.some(([stat, kind]) => stat.test(text) && kind.test(category ?? ""));
+}
+
+/**
+ * Keep one entry per copied line. Different API stats can share the same text;
+ * the remaining candidates are kept in `alternativeIds` so none is guessed.
+ */
+function resolveSameTextStats(matched, category) {
+  const byText = new Map();
+  for (const entry of matched) {
+    const isLocal = entry.text.endsWith(LOCAL_SUFFIX);
+    const text = isLocal ? entry.text.slice(0, -LOCAL_SUFFIX.length) : entry.text;
+    const key = `${entry.type}|${text}`;
+    byText.set(key, [...(byText.get(key) ?? []), { ...entry, isLocal }]);
+  }
+
+  return [...byText.values()].map((candidates) => {
+    const local = candidates.filter((c) => c.isLocal && isLocalStatForCategory(c.text, category));
+    const global = candidates.filter((c) => !c.isLocal);
+    const pool = local.length > 0 ? local : global.length > 0 ? global : candidates;
+    const { isLocal: _isLocal, ...first } = pool[0];
+    const alternativeIds = [...new Set(pool.map((c) => c.id))].filter((id) => id !== first.id);
+    return { ...first, ...(alternativeIds.length > 0 && { alternativeIds }) };
+  });
 }

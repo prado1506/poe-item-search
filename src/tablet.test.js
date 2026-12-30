@@ -33,11 +33,15 @@ const expectedRequest = {
     stats: [{
       type: "and",
       filters: [
-        { id: "explicit.stat_395808938" },
         { id: "explicit.stat_2282052746", value: { max: "-21" } },
         { id: "explicit.stat_1345835998", value: { max: "-26" } },
         { id: "implicit.stat_3166002380", value: { min: "10" } },
       ],
+    }, {
+      // Two API stats share the Essence text, so either one may match.
+      type: "count",
+      filters: [{ id: "explicit.stat_395808938" }, { id: "explicit.stat_2162684861" }],
+      value: { min: 1 },
     }],
   },
   sort: { price: "asc" },

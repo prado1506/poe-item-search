@@ -444,7 +444,7 @@ test("talisman1 - physical weapon with implicit", () => {
   expect(matched).toEqual(
     expect.arrayContaining([
       expect.objectContaining({
-        id: "explicit.stat_681332047", // #% increased Attack Speed
+        id: "explicit.stat_210067635", // #% increased Attack Speed (Local)
         value: { min: "24" },
       }),
     ])
@@ -496,15 +496,16 @@ test("chest3 - searches all six desecrated modifiers and keeps the implicit sepa
   const matched = matchStatsOnItem(chest3, regexStats);
 
   const andFilters = [
-    { id: "explicit.stat_3489782002", value: { min: "57" } }, // Energy Shield
+    { id: "explicit.stat_4052037485", value: { min: "57" } }, // Energy Shield (Local)
     { id: "explicit.stat_3523867985", value: { min: "110" } }, // Armour/Evasion/ES
-    { id: "explicit.stat_3981240776", value: { min: "30" } }, // Spirit
     { id: "explicit.stat_3362812763", value: { min: "40" } }, // Armour applies to elemental
     { id: "implicit.stat_2251279027", value: { min: "1" } }, // Corrupted skill gems
   ];
+  const spirit = { id: "explicit.stat_3981240776", value: { min: "30" } };
   const runeFilter = { id: "rune.stat_3523867985", value: { min: "36" } };
   const expectedMatches = [
     ...andFilters,
+    spirit,
     runeFilter,
     { id: "explicit.stat_3372524247", value: { min: "33" } }, // Fire Resistance
     { id: "explicit.stat_4220027924", value: { min: "44" } }, // Cold Resistance
@@ -517,7 +518,13 @@ test("chest3 - searches all six desecrated modifiers and keeps the implicit sepa
 
   const query = getSearchQuery(chest3, stats);
   expect(query.filters.type_filters.filters.category.option).toBe("armour.chest");
-  expect(query.stats).toHaveLength(2);
+  expect(query.stats).toHaveLength(3);
+  // Two API stats share the Spirit text, so either one may match.
+  expect(query.stats.find(group => group.type === "count")).toEqual({
+    type: "count",
+    filters: expect.arrayContaining([spirit, { ...spirit, id: "explicit.stat_2704225257" }]),
+    value: { min: 1 },
+  });
   const andGroup = query.stats.find(group => group.type === "and");
   expect(andGroup.filters).toEqual(expect.arrayContaining([...andFilters, runeFilter]));
   expect(andGroup.filters).toHaveLength(andFilters.length + 1);
@@ -546,7 +553,7 @@ test("quarterstaff - weapon with type filter", async () => {
         }
       }
     },
-    equipment_filters: { filters: { aps: { min: 1.4 }, crit: { min: 10 }, pdps: { min: 199 } }, disabled: false },
+    equipment_filters: { filters: { aps: { min: 1.4 }, crit: { min: 10 }, pdps: { min: 199 }, edps: { min: 84 } }, disabled: false },
   });
 
   // Should match increased physical damage

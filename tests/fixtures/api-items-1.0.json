@@ -1,0 +1,1186 @@
+[
+  {
+    "id": "e351a99e291301facf5813af7a211da1cacaa9e707a8ee98f3d140db71a24fec",
+    "realm": "poe2",
+    "rarity": "Rare",
+    "name": "Blood Guardian",
+    "typeLine": "Abyssal Cuirass",
+    "baseType": "Abyssal Cuirass",
+    "ilvl": 82,
+    "frameType": 2,
+    "identified": true,
+    "properties": [
+      {
+        "name": "Body Armour",
+        "values": [],
+        "displayMode": 0,
+        "type": 109
+      },
+      {
+        "name": "[Armour]",
+        "values": [
+          [
+            "1221",
+            1
+          ]
+        ],
+        "displayMode": 0,
+        "type": 16
+      }
+    ],
+    "requirements": [
+      {
+        "name": "Level",
+        "values": [
+          [
+            "73",
+            0
+          ]
+        ],
+        "displayMode": 0,
+        "type": 62
+      },
+      {
+        "name": "[Strength|Str]",
+        "values": [
+          [
+            "121",
+            0
+          ]
+        ],
+        "displayMode": 1,
+        "type": 63
+      }
+    ],
+    "explicitMods": [
+      {
+        "description": "+290 to [Armour|Armour]",
+        "domain": "explicit",
+        "hash": "stat.explicit.stat_3484657501",
+        "mods": [
+          {
+            "name": "Enveloped",
+            "tier": "P4",
+            "level": 60,
+            "magnitudes": [
+              {
+                "min": "191",
+                "max": "221"
+              }
+            ]
+          },
+          {
+            "name": "Hardened",
+            "tier": "P1",
+            "level": 78,
+            "magnitudes": [
+              {
+                "min": "76",
+                "max": "95"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "description": "42% increased [Armour|Armour]",
+        "domain": "explicit",
+        "hash": "stat.explicit.stat_1062208444",
+        "mods": [
+          {
+            "name": "Hardened",
+            "tier": "P1",
+            "level": 78,
+            "magnitudes": [
+              {
+                "min": "39",
+                "max": "42"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "description": "+197 to maximum Life",
+        "domain": "explicit",
+        "hash": "stat.explicit.stat_3299347043",
+        "mods": [
+          {
+            "name": "Vigorous",
+            "tier": "P3",
+            "level": 70,
+            "magnitudes": [
+              {
+                "min": "180",
+                "max": "199"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "description": "20.6 Life Regeneration per second",
+        "domain": "explicit",
+        "hash": "stat.explicit.stat_3325883026",
+        "mods": [
+          {
+            "name": "of Recuperation",
+            "tier": "S4",
+            "level": 58,
+            "magnitudes": [
+              {
+                "min": "18.1",
+                "max": "23"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "description": "43% reduced [Poison|Poison] Duration on you",
+        "domain": "explicit",
+        "hash": "stat.explicit.stat_3301100256",
+        "mods": [
+          {
+            "name": "of the Remedy",
+            "tier": "S4",
+            "level": 37,
+            "magnitudes": [
+              {
+                "min": "-45",
+                "max": "-41"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "extended": {
+      "ar": 1465,
+      "ar_aug": true,
+      "hashes": {
+        "explicit": [
+          [
+            "explicit.stat_3484657501",
+            [
+              0,
+              3
+            ]
+          ],
+          [
+            "explicit.stat_1062208444",
+            [
+              3
+            ]
+          ],
+          [
+            "explicit.stat_3299347043",
+            [
+              2
+            ]
+          ],
+          [
+            "explicit.stat_3325883026",
+            [
+              1
+            ]
+          ],
+          [
+            "explicit.stat_3301100256",
+            [
+              4
+            ]
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "d149d9f0f7c16ef565d856de27cd96791590558e4ec3ad5d51c8815c422ac20d",
+    "realm": "poe2",
+    "rarity": "Rare",
+    "name": "Skull Spell",
+    "typeLine": "Lunar Quarterstaff",
+    "baseType": "Lunar Quarterstaff",
+    "ilvl": 82,
+    "frameType": 2,
+    "identified": true,
+    "properties": [
+      {
+        "name": "[Quarterstaff]",
+        "values": [],
+        "displayMode": 0,
+        "type": 109
+      },
+      {
+        "name": "[Physical] Damage",
+        "values": [
+          [
+            "74-142",
+            1
+          ]
+        ],
+        "displayMode": 0,
+        "type": 9
+      },
+      {
+        "name": "Lightning Damage",
+        "values": [
+          [
+            "3-101",
+            6
+          ]
+        ],
+        "displayMode": 0,
+        "type": 10
+      },
+      {
+        "name": "[Critical|Critical Hit] Chance",
+        "values": [
+          [
+            "10.00%",
+            0
+          ]
+        ],
+        "displayMode": 0,
+        "type": 12
+      },
+      {
+        "name": "Attacks per Second",
+        "values": [
+          [
+            "1.75",
+            1
+          ]
+        ],
+        "displayMode": 0,
+        "type": 13
+      }
+    ],
+    "requirements": [
+      {
+        "name": "Level",
+        "values": [
+          [
+            "72",
+            0
+          ]
+        ],
+        "displayMode": 0,
+        "type": 62
+      },
+      {
+        "name": "[Dexterity|Dex]",
+        "values": [
+          [
+            "115",
+            0
+          ]
+        ],
+        "displayMode": 1,
+        "type": 64
+      },
+      {
+        "name": "[Intelligence|Int]",
+        "values": [
+          [
+            "46",
+            0
+          ]
+        ],
+        "displayMode": 1,
+        "type": 65
+      }
+    ],
+    "implicitMods": [
+      {
+        "description": "[Freeze] you inflict can be [Consume|Consumed] +1 times before being removed",
+        "domain": "implicit",
+        "hash": "stat.implicit.stat_1799735797",
+        "mods": [
+          {
+            "magnitudes": [
+              {
+                "min": "1",
+                "max": "1"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "explicitMods": [
+      {
+        "description": "Adds 30 to 51 [Physical|Physical] Damage",
+        "domain": "explicit",
+        "hash": "stat.explicit.stat_1940865751",
+        "mods": [
+          {
+            "name": "Razor-sharp",
+            "tier": "P3",
+            "level": 60,
+            "magnitudes": [
+              {
+                "min": "21",
+                "max": "32"
+              },
+              {
+                "min": "36",
+                "max": "54"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "description": "Adds 3 to 101 [Lightning|Lightning] Damage",
+        "domain": "explicit",
+        "hash": "stat.explicit.stat_3336890334",
+        "mods": [
+          {
+            "name": "Arcing",
+            "tier": "P5",
+            "level": 54,
+            "magnitudes": [
+              {
+                "min": "1",
+                "max": "6"
+              },
+              {
+                "min": "85",
+                "max": "112"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "description": "+21% to [CriticalDamageBonus|Critical Damage Bonus]",
+        "domain": "explicit",
+        "hash": "stat.explicit.stat_2694482655",
+        "mods": [
+          {
+            "name": "of Ferocity",
+            "tier": "S2",
+            "level": 59,
+            "magnitudes": [
+              {
+                "min": "20",
+                "max": "22"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "description": "25% increased [Attack] Speed",
+        "domain": "explicit",
+        "hash": "stat.explicit.stat_210067635",
+        "mods": [
+          {
+            "name": "of Infamy",
+            "tier": "S2",
+            "level": 60,
+            "magnitudes": [
+              {
+                "min": "23",
+                "max": "25"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "extended": {
+      "dps": 317.63,
+      "pdps": 226.63,
+      "edps": 91,
+      "dps_aug": true,
+      "pdps_aug": true,
+      "hashes": {
+        "explicit": [
+          [
+            "explicit.stat_1940865751",
+            [
+              1
+            ]
+          ],
+          [
+            "explicit.stat_3336890334",
+            [
+              2
+            ]
+          ],
+          [
+            "explicit.stat_2694482655",
+            [
+              3
+            ]
+          ],
+          [
+            "explicit.stat_210067635",
+            [
+              0
+            ]
+          ]
+        ],
+        "implicit": [
+          [
+            "implicit.stat_1799735797",
+            [
+              0
+            ]
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "791f8231c9bc20c03b860a94f865cf947d1ee2563d1c705b89e5a24528f459a2",
+    "realm": "poe2",
+    "rarity": "Rare",
+    "name": "Honour Pillar",
+    "typeLine": "Aegis Quarterstaff",
+    "baseType": "Aegis Quarterstaff",
+    "ilvl": 80,
+    "frameType": 2,
+    "identified": true,
+    "properties": [
+      {
+        "name": "[Quarterstaff]",
+        "values": [],
+        "displayMode": 0,
+        "type": 109
+      },
+      {
+        "name": "[Physical] Damage",
+        "values": [
+          [
+            "71-113",
+            1
+          ]
+        ],
+        "displayMode": 0,
+        "type": 9
+      },
+      {
+        "name": "[ElementalDamage|Elemental] Damage",
+        "values": [
+          [
+            "12-26",
+            4
+          ],
+          [
+            "53-80",
+            5
+          ]
+        ],
+        "displayMode": 0,
+        "type": 10
+      },
+      {
+        "name": "[Critical|Critical Hit] Chance",
+        "values": [
+          [
+            "10.00%",
+            0
+          ]
+        ],
+        "displayMode": 0,
+        "type": 12
+      },
+      {
+        "name": "Attacks per Second",
+        "values": [
+          [
+            "1.30",
+            0
+          ]
+        ],
+        "displayMode": 0,
+        "type": 13
+      }
+    ],
+    "requirements": [
+      {
+        "name": "Level",
+        "values": [
+          [
+            "79",
+            0
+          ]
+        ],
+        "displayMode": 0,
+        "type": 62
+      },
+      {
+        "name": "[Dexterity|Dex]",
+        "values": [
+          [
+            "127",
+            0
+          ]
+        ],
+        "displayMode": 1,
+        "type": 64
+      },
+      {
+        "name": "[Intelligence|Int]",
+        "values": [
+          [
+            "50",
+            0
+          ]
+        ],
+        "displayMode": 1,
+        "type": 65
+      }
+    ],
+    "implicitMods": [
+      {
+        "description": "+13% to [Block] chance",
+        "domain": "implicit",
+        "hash": "stat.implicit.stat_1702195217",
+        "mods": [
+          {
+            "magnitudes": [
+              {
+                "min": "12",
+                "max": "18"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "explicitMods": [
+      {
+        "description": "Adds 8 to 9 [Physical|Physical] Damage",
+        "domain": "explicit",
+        "hash": "stat.explicit.stat_1940865751",
+        "mods": [
+          {
+            "name": "Burnished",
+            "tier": "P8",
+            "level": 8,
+            "magnitudes": [
+              {
+                "min": "5",
+                "max": "8"
+              },
+              {
+                "min": "9",
+                "max": "14"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "description": "Adds 12 to 26 [Fire|Fire] Damage",
+        "domain": "explicit",
+        "hash": "stat.explicit.stat_709508406",
+        "mods": [
+          {
+            "name": "Smoking",
+            "tier": "P8",
+            "level": 16,
+            "magnitudes": [
+              {
+                "min": "10",
+                "max": "16"
+              },
+              {
+                "min": "17",
+                "max": "26"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "description": "Adds 53 to 80 [Cold|Cold] Damage",
+        "domain": "explicit",
+        "hash": "stat.explicit.stat_1037193709",
+        "mods": [
+          {
+            "name": "Glaciated",
+            "tier": "P4",
+            "level": 60,
+            "magnitudes": [
+              {
+                "min": "42",
+                "max": "53"
+              },
+              {
+                "min": "64",
+                "max": "81"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "description": "+19% to [CriticalDamageBonus|Critical Damage Bonus]",
+        "domain": "explicit",
+        "hash": "stat.explicit.stat_2694482655",
+        "mods": [
+          {
+            "name": "of Fury",
+            "tier": "S3",
+            "level": 44,
+            "magnitudes": [
+              {
+                "min": "17",
+                "max": "19"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "description": "+4 to Level of all [Melee|Melee] Skills",
+        "domain": "explicit",
+        "hash": "stat.explicit.stat_9187492",
+        "mods": [
+          {
+            "name": "of Battle",
+            "tier": "S2",
+            "level": 55,
+            "magnitudes": [
+              {
+                "min": "4",
+                "max": "4"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "description": "Gain 30 Mana per enemy killed",
+        "domain": "explicit",
+        "hash": "stat.explicit.stat_1368271171",
+        "mods": [
+          {
+            "name": "of Devouring",
+            "tier": "S2",
+            "level": 67,
+            "magnitudes": [
+              {
+                "min": "28",
+                "max": "35"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "extended": {
+      "dps": 254.8,
+      "pdps": 143.65,
+      "edps": 111.15,
+      "dps_aug": true,
+      "pdps_aug": true,
+      "hashes": {
+        "explicit": [
+          [
+            "explicit.stat_1940865751",
+            [
+              5
+            ]
+          ],
+          [
+            "explicit.stat_709508406",
+            [
+              4
+            ]
+          ],
+          [
+            "explicit.stat_1037193709",
+            [
+              0
+            ]
+          ],
+          [
+            "explicit.stat_2694482655",
+            [
+              3
+            ]
+          ],
+          [
+            "explicit.stat_9187492",
+            [
+              2
+            ]
+          ],
+          [
+            "explicit.stat_1368271171",
+            [
+              1
+            ]
+          ]
+        ],
+        "implicit": [
+          [
+            "implicit.stat_1702195217",
+            [
+              0
+            ]
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "3c361f7ac388f59059ed639e956c0402fd3998b43cfe4eccbddad0497ea10b6b",
+    "realm": "poe2",
+    "rarity": "Rare",
+    "name": "Chimeric Veil",
+    "typeLine": "Runeforged Sentinel Greathelm",
+    "baseType": "Runeforged Sentinel Greathelm",
+    "ilvl": 56,
+    "frameType": 13,
+    "identified": true,
+    "properties": [
+      {
+        "name": "Helmet",
+        "values": [],
+        "displayMode": 0,
+        "type": 109
+      },
+      {
+        "name": "[Quality]",
+        "values": [
+          [
+            "+5%",
+            1
+          ]
+        ],
+        "displayMode": 0,
+        "type": 6
+      },
+      {
+        "name": "[Armour]",
+        "values": [
+          [
+            "374",
+            1
+          ]
+        ],
+        "displayMode": 0,
+        "type": 16
+      },
+      {
+        "name": "[Ward|Runic Ward]",
+        "values": [
+          [
+            "66",
+            1
+          ]
+        ],
+        "displayMode": 0,
+        "type": 54
+      }
+    ],
+    "requirements": [
+      {
+        "name": "Level",
+        "values": [
+          [
+            "54",
+            0
+          ]
+        ],
+        "displayMode": 0,
+        "type": 62
+      },
+      {
+        "name": "[Strength|Str]",
+        "values": [
+          [
+            "77",
+            0
+          ]
+        ],
+        "displayMode": 1,
+        "type": 63
+      }
+    ],
+    "explicitMods": [
+      {
+        "description": "30% increased [Armour|Armour]",
+        "domain": "explicit",
+        "hash": "stat.explicit.stat_1062208444",
+        "mods": [
+          {
+            "name": "Nautilus'",
+            "tier": "P3",
+            "level": 46,
+            "magnitudes": [
+              {
+                "min": "27",
+                "max": "32"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "description": "+30 to maximum Life",
+        "domain": "explicit",
+        "hash": "stat.explicit.stat_3299347043",
+        "mods": [
+          {
+            "name": "Nautilus'",
+            "tier": "P3",
+            "level": 46,
+            "magnitudes": [
+              {
+                "min": "26",
+                "max": "32"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "description": "+20 to [Intelligence|Intelligence]",
+        "domain": "explicit",
+        "hash": "stat.explicit.stat_328541901",
+        "mods": [
+          {
+            "name": "of the Augur",
+            "tier": "S6",
+            "level": 33,
+            "magnitudes": [
+              {
+                "min": "17",
+                "max": "20"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "description": "+17% to [Resistances|Cold Resistance]",
+        "domain": "explicit",
+        "hash": "stat.explicit.stat_4220027924",
+        "mods": [
+          {
+            "name": "of the Narwhal",
+            "tier": "S6",
+            "level": 26,
+            "magnitudes": [
+              {
+                "min": "16",
+                "max": "20"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "description": "+29% to [Resistances|Lightning Resistance]",
+        "domain": "explicit",
+        "hash": "stat.explicit.stat_1671376347",
+        "mods": [
+          {
+            "name": "of the Tempest",
+            "tier": "S4",
+            "level": 49,
+            "magnitudes": [
+              {
+                "min": "26",
+                "max": "30"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "runeMods": [
+      {
+        "description": "+14% to [Resistances|Lightning Resistance]",
+        "domain": "rune",
+        "hash": "stat.rune.stat_1671376347"
+      },
+      {
+        "description": "[ShamanOnlyMods|Bonded]: +20 to maximum Life",
+        "domain": "rune",
+        "hash": "stat.rune.stat_2280525771"
+      },
+      {
+        "description": "[ShamanOnlyMods|Bonded]: +20 to maximum Mana",
+        "domain": "rune",
+        "hash": "stat.rune.stat_2926029365"
+      }
+    ],
+    "extended": {
+      "ar": 427,
+      "ar_aug": true,
+      "ward": 76,
+      "ward_aug": true,
+      "hashes": {
+        "explicit": [
+          [
+            "explicit.stat_1062208444",
+            [
+              1
+            ]
+          ],
+          [
+            "explicit.stat_3299347043",
+            [
+              1
+            ]
+          ],
+          [
+            "explicit.stat_328541901",
+            [
+              2
+            ]
+          ],
+          [
+            "explicit.stat_4220027924",
+            [
+              3
+            ]
+          ],
+          [
+            "explicit.stat_1671376347",
+            [
+              0
+            ]
+          ]
+        ],
+        "rune": [
+          [
+            "rune.stat_1671376347",
+            null
+          ],
+          [
+            "rune.stat_2280525771",
+            null
+          ],
+          [
+            "rune.stat_2926029365",
+            null
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "5cb411ec18613b1749da29be88a066df2c65de5180f2b2cfe28a8c29212f4dbd",
+    "realm": "poe2",
+    "rarity": "Rare",
+    "name": "Viper Gnarl",
+    "typeLine": "Frigid Wand",
+    "baseType": "Frigid Wand",
+    "ilvl": 80,
+    "frameType": 2,
+    "identified": true,
+    "properties": [
+      {
+        "name": "[Wand]",
+        "values": [],
+        "displayMode": 0,
+        "type": 109
+      }
+    ],
+    "requirements": [
+      {
+        "name": "Level",
+        "values": [
+          [
+            "52",
+            0
+          ]
+        ],
+        "displayMode": 0,
+        "type": 62
+      },
+      {
+        "name": "[Intelligence|Int]",
+        "values": [
+          [
+            "80",
+            0
+          ]
+        ],
+        "displayMode": 1,
+        "type": 65
+      }
+    ],
+    "explicitMods": [
+      {
+        "description": "24% more [Spell] Damage",
+        "domain": "explicit",
+        "hash": "stat.explicit.stat_586295982",
+        "mods": [
+          {
+            "name": "Adept's",
+            "tier": "P7",
+            "level": 8,
+            "magnitudes": [
+              {
+                "min": "24",
+                "max": "26"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "description": "+80 to maximum Mana",
+        "domain": "explicit",
+        "hash": "stat.explicit.stat_1050105434",
+        "mods": [
+          {
+            "name": "Opalescent",
+            "tier": "P5",
+            "level": 46,
+            "magnitudes": [
+              {
+                "min": "80",
+                "max": "89"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "description": "+3 to Level of all [Cold|Cold] [Spell|Spell] Skills",
+        "domain": "explicit",
+        "hash": "stat.explicit.stat_2254480358",
+        "mods": [
+          {
+            "name": "Frostbitten",
+            "tier": "P2",
+            "level": 48,
+            "magnitudes": [
+              {
+                "min": "3",
+                "max": "3"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "description": "+29 to [Intelligence|Intelligence]",
+        "domain": "explicit",
+        "hash": "stat.explicit.stat_328541901",
+        "mods": [
+          {
+            "name": "of the Savant",
+            "tier": "S2",
+            "level": 66,
+            "magnitudes": [
+              {
+                "min": "28",
+                "max": "30"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "description": "47% increased Mana Regeneration Rate",
+        "domain": "explicit",
+        "hash": "stat.explicit.stat_789117908",
+        "mods": [
+          {
+            "name": "of Warmth",
+            "tier": "S3",
+            "level": 8,
+            "magnitudes": [
+              {
+                "min": "8",
+                "max": "12"
+              }
+            ]
+          },
+          {
+            "name": "of Elation",
+            "tier": "S4",
+            "level": 29,
+            "magnitudes": [
+              {
+                "min": "30",
+                "max": "39"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "description": "5% increased [LightRadius|Light Radius]",
+        "domain": "explicit",
+        "hash": "stat.explicit.stat_1263695895",
+        "mods": [
+          {
+            "name": "of Warmth",
+            "tier": "S3",
+            "level": 8,
+            "magnitudes": [
+              {
+                "min": "5",
+                "max": "5"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "extended": {
+      "hashes": {
+        "explicit": [
+          [
+            "explicit.stat_586295982",
+            [
+              5
+            ]
+          ],
+          [
+            "explicit.stat_1050105434",
+            [
+              2
+            ]
+          ],
+          [
+            "explicit.stat_2254480358",
+            [
+              0
+            ]
+          ],
+          [
+            "explicit.stat_328541901",
+            [
+              1
+            ]
+          ],
+          [
+            "explicit.stat_789117908",
+            [
+              3,
+              4
+            ]
+          ],
+          [
+            "explicit.stat_1263695895",
+            [
+              3
+            ]
+          ]
+        ],
+        "skill": [
+          [
+            "skill.shard_of_winter",
+            null
+          ]
+        ]
+      }
+    }
+  }
+]

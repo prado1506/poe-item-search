@@ -108,7 +108,7 @@ describe("getCategoryForItemClass", () => {
 
   test("returns undefined for unknown class", () => {
     expect(getCategoryForItemClass("Unknown")).toBeUndefined();
-    expect(getCategoryForItemClass("Charms")).toBeUndefined(); // Not in PoE2 trade
+    expect(getCategoryForItemClass("Charms")).toBe("flask.charm");
     expect(getCategoryForItemClass(null)).toBeUndefined();
   });
 });
@@ -126,8 +126,9 @@ describe("getCategoryFromItemText", () => {
     expect(getCategoryFromItemText(sceptre1)).toBe("weapon.sceptre");
   });
 
-  test("returns undefined for unsupported item class", () => {
-    expect(getCategoryFromItemText(charm2)).toBeUndefined();
+  test("maps charms and ignores unsupported item classes", () => {
+    expect(getCategoryFromItemText(charm2)).toBe("flask.charm");
+    expect(getCategoryFromItemText("Item Class: Unknown Things\nRarity: Rare")).toBeUndefined();
   });
 });
 
@@ -195,7 +196,23 @@ describe("buildTypeFilters", () => {
   });
 
   test("returns undefined for unsupported item class", () => {
-    expect(buildTypeFilters(charm2)).toBeUndefined();
+    expect(buildTypeFilters("Item Class: Unknown Things\nRarity: Rare")).toBeUndefined();
+  });
+});
+
+describe("PoE2 1.0 item classes", () => {
+  test.each([
+    ["Tower Shields", "armour.towershield"],
+    ["Crest Shields", "armour.crestshield"],
+    ["Targes", "armour.targe"],
+    ["Bucklers", "armour.buckler"],
+    ["Traps", "weapon.trap"],
+    ["Pinnacle Keys", "map.bosskey"],
+    ["Expedition Logbook", "map.logbook"],
+    ["Omen", "currency.omen"],
+    ["Augment", "currency.socketable"],
+  ])("maps %s to %s", (itemClass, category) => {
+    expect(getCategoryForItemClass(itemClass)).toBe(category);
   });
 });
 
@@ -207,7 +224,7 @@ describe("isItemClassSupported", () => {
   });
 
   test("returns false for unsupported classes", () => {
-    expect(isItemClassSupported("Charms")).toBe(false);
+    expect(isItemClassSupported("Charms")).toBe(true);
     expect(isItemClassSupported("Unknown")).toBe(false);
   });
 });

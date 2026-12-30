@@ -22,6 +22,9 @@ export function addRegexToStat(stat) {
     .replace(/\buses? remaining\b/g, "uses? remaining")
     .replaceAll("#", STAT_VALUE);
 
+  // Item text never carries the API's "(Local)" marker.
+  regexPattern = regexPattern.replace(/ \\\(Local\\\)$/, "(?: \\(Local\\))?");
+
   // Advanced copies annotate fixed modifiers; this is not part of the stat.
   regexPattern += "(?: — Unscalable Value)?";
 
@@ -53,9 +56,16 @@ export function addRegexToStat(stat) {
   // The API expresses Ritual Tribute costs as increases, even for reductions.
   // Lower costs are better, so both spellings must use a maximum API value.
   const tributeCost = /\bcosts #% increased Tribute$/.test(stat.text);
+  // Other increases can also be copied as reductions ("43% reduced ..."), which
+  // the API stores as negative values: a stronger reduction is a lower value.
+  const reduction = /^#% increased /.test(stat.text) ? "reduced" : /^#% more /.test(stat.text) ? "less" : null;
   return {
     ...stat,
     regex: new RegExp(source, 'gm'),
+    ...(reduction && {
+      reducedRegex: new RegExp(source.replace(reduction === "reduced" ? "% increased " : "% more ", `% ${reduction} `), 'gm'),
+      reducedBound: "max",
+    }),
     ...(tributeCost && {
       reducedRegex: new RegExp(source.replace("increased Tribute", "reduced Tribute"), 'gm'),
       valueBound: "max",

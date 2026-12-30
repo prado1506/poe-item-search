@@ -1,0 +1,792 @@
+{
+  "result": [
+    {
+      "id": "explicit",
+      "label": "Explicit",
+      "entries": [
+        {
+          "id": "explicit.stat_1050105434",
+          "text": "# to maximum Mana",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3299347043",
+          "text": "# to maximum Life",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_4220027924",
+          "text": "#% to Cold Resistance",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_1671376347",
+          "text": "#% to Lightning Resistance",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_328541901",
+          "text": "# to Intelligence",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3325883026",
+          "text": "# Life Regeneration per second",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_789117908",
+          "text": "#% increased Mana Regeneration Rate",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_1368271171",
+          "text": "Gain # Mana per enemy killed",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_1263695895",
+          "text": "#% increased Light Radius",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3484657501",
+          "text": "# to Armour (Local)",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_1940865751",
+          "text": "Adds # to # Physical Damage",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_1062208444",
+          "text": "#% increased Armour (Local)",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3336890334",
+          "text": "Adds # to # Lightning Damage",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2866361420",
+          "text": "#% increased Armour",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_709508406",
+          "text": "Adds # to # Fire Damage",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_210067635",
+          "text": "#% increased Attack Speed (Local)",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_1037193709",
+          "text": "Adds # to # Cold Damage",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_681332047",
+          "text": "#% increased Attack Speed",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_9187492",
+          "text": "# to Level of all Melee Skills",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2694482655",
+          "text": "#% to Critical Damage Bonus",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_809229260",
+          "text": "# to Armour",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3301100256",
+          "text": "#% increased Poison Duration on you",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2254480358",
+          "text": "# to Level of all Cold Spell Skills",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2886964002",
+          "text": "#% more Spell Damage",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_586295982",
+          "text": "#% more Spell Damage",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_1702195217",
+          "text": "#% to Block chance",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3217704906",
+          "text": "#% more Spell Damage",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_1799735797",
+          "text": "Freeze you inflict can be Consumed # times before being removed",
+          "type": "explicit"
+        }
+      ]
+    },
+    {
+      "id": "implicit",
+      "label": "Implicit",
+      "entries": [
+        {
+          "id": "implicit.stat_4220027924",
+          "text": "#% to Cold Resistance",
+          "type": "implicit"
+        },
+        {
+          "id": "implicit.stat_789117908",
+          "text": "#% increased Mana Regeneration Rate",
+          "type": "implicit"
+        },
+        {
+          "id": "implicit.stat_1671376347",
+          "text": "#% to Lightning Resistance",
+          "type": "implicit"
+        },
+        {
+          "id": "implicit.stat_3299347043",
+          "text": "# to maximum Life",
+          "type": "implicit"
+        },
+        {
+          "id": "implicit.stat_328541901",
+          "text": "# to Intelligence",
+          "type": "implicit"
+        },
+        {
+          "id": "implicit.stat_1050105434",
+          "text": "# to maximum Mana",
+          "type": "implicit"
+        },
+        {
+          "id": "implicit.stat_3325883026",
+          "text": "# Life Regeneration per second",
+          "type": "implicit"
+        },
+        {
+          "id": "implicit.stat_809229260",
+          "text": "# to Armour",
+          "type": "implicit"
+        },
+        {
+          "id": "implicit.stat_681332047",
+          "text": "#% increased Attack Speed",
+          "type": "implicit"
+        },
+        {
+          "id": "implicit.stat_1702195217",
+          "text": "#% to Block chance",
+          "type": "implicit"
+        },
+        {
+          "id": "implicit.stat_2694482655",
+          "text": "#% to Critical Damage Bonus",
+          "type": "implicit"
+        },
+        {
+          "id": "implicit.stat_1799735797",
+          "text": "Freeze you inflict can be Consumed # times before being removed",
+          "type": "implicit"
+        },
+        {
+          "id": "implicit.stat_1368271171",
+          "text": "Gain # Mana per enemy killed",
+          "type": "implicit"
+        }
+      ]
+    },
+    {
+      "id": "fractured",
+      "label": "Fractured",
+      "entries": [
+        {
+          "id": "fractured.stat_3299347043",
+          "text": "# to maximum Life",
+          "type": "fractured"
+        },
+        {
+          "id": "fractured.stat_1050105434",
+          "text": "# to maximum Mana",
+          "type": "fractured"
+        },
+        {
+          "id": "fractured.stat_4220027924",
+          "text": "#% to Cold Resistance",
+          "type": "fractured"
+        },
+        {
+          "id": "fractured.stat_1671376347",
+          "text": "#% to Lightning Resistance",
+          "type": "fractured"
+        },
+        {
+          "id": "fractured.stat_328541901",
+          "text": "# to Intelligence",
+          "type": "fractured"
+        },
+        {
+          "id": "fractured.stat_3325883026",
+          "text": "# Life Regeneration per second",
+          "type": "fractured"
+        },
+        {
+          "id": "fractured.stat_1368271171",
+          "text": "Gain # Mana per enemy killed",
+          "type": "fractured"
+        },
+        {
+          "id": "fractured.stat_3336890334",
+          "text": "Adds # to # Lightning Damage",
+          "type": "fractured"
+        },
+        {
+          "id": "fractured.stat_709508406",
+          "text": "Adds # to # Fire Damage",
+          "type": "fractured"
+        },
+        {
+          "id": "fractured.stat_1062208444",
+          "text": "#% increased Armour (Local)",
+          "type": "fractured"
+        },
+        {
+          "id": "fractured.stat_1037193709",
+          "text": "Adds # to # Cold Damage",
+          "type": "fractured"
+        },
+        {
+          "id": "fractured.stat_1940865751",
+          "text": "Adds # to # Physical Damage",
+          "type": "fractured"
+        },
+        {
+          "id": "fractured.stat_3484657501",
+          "text": "# to Armour (Local)",
+          "type": "fractured"
+        },
+        {
+          "id": "fractured.stat_789117908",
+          "text": "#% increased Mana Regeneration Rate",
+          "type": "fractured"
+        },
+        {
+          "id": "fractured.stat_210067635",
+          "text": "#% increased Attack Speed (Local)",
+          "type": "fractured"
+        },
+        {
+          "id": "fractured.stat_1263695895",
+          "text": "#% increased Light Radius",
+          "type": "fractured"
+        },
+        {
+          "id": "fractured.stat_9187492",
+          "text": "# to Level of all Melee Skills",
+          "type": "fractured"
+        },
+        {
+          "id": "fractured.stat_2694482655",
+          "text": "#% to Critical Damage Bonus",
+          "type": "fractured"
+        },
+        {
+          "id": "fractured.stat_2866361420",
+          "text": "#% increased Armour",
+          "type": "fractured"
+        },
+        {
+          "id": "fractured.stat_3301100256",
+          "text": "#% increased Poison Duration on you",
+          "type": "fractured"
+        },
+        {
+          "id": "fractured.stat_681332047",
+          "text": "#% increased Attack Speed",
+          "type": "fractured"
+        },
+        {
+          "id": "fractured.stat_2886964002",
+          "text": "#% more Spell Damage",
+          "type": "fractured"
+        },
+        {
+          "id": "fractured.stat_809229260",
+          "text": "# to Armour",
+          "type": "fractured"
+        },
+        {
+          "id": "fractured.stat_586295982",
+          "text": "#% more Spell Damage",
+          "type": "fractured"
+        },
+        {
+          "id": "fractured.stat_2254480358",
+          "text": "# to Level of all Cold Spell Skills",
+          "type": "fractured"
+        },
+        {
+          "id": "fractured.stat_1799735797",
+          "text": "Freeze you inflict can be Consumed # times before being removed",
+          "type": "fractured"
+        },
+        {
+          "id": "fractured.stat_3217704906",
+          "text": "#% more Spell Damage",
+          "type": "fractured"
+        }
+      ]
+    },
+    {
+      "id": "crafted",
+      "label": "Crafted",
+      "entries": [
+        {
+          "id": "crafted.stat_1940865751",
+          "text": "Adds # to # Physical Damage",
+          "type": "crafted"
+        },
+        {
+          "id": "crafted.stat_4220027924",
+          "text": "#% to Cold Resistance",
+          "type": "crafted"
+        },
+        {
+          "id": "crafted.stat_1671376347",
+          "text": "#% to Lightning Resistance",
+          "type": "crafted"
+        },
+        {
+          "id": "crafted.stat_3299347043",
+          "text": "# to maximum Life",
+          "type": "crafted"
+        },
+        {
+          "id": "crafted.stat_210067635",
+          "text": "#% increased Attack Speed (Local)",
+          "type": "crafted"
+        },
+        {
+          "id": "crafted.stat_681332047",
+          "text": "#% increased Attack Speed",
+          "type": "crafted"
+        },
+        {
+          "id": "crafted.stat_1062208444",
+          "text": "#% increased Armour (Local)",
+          "type": "crafted"
+        },
+        {
+          "id": "crafted.stat_2886964002",
+          "text": "#% more Spell Damage",
+          "type": "crafted"
+        },
+        {
+          "id": "crafted.stat_1050105434",
+          "text": "# to maximum Mana",
+          "type": "crafted"
+        },
+        {
+          "id": "crafted.stat_586295982",
+          "text": "#% more Spell Damage",
+          "type": "crafted"
+        },
+        {
+          "id": "crafted.stat_3336890334",
+          "text": "Adds # to # Lightning Damage",
+          "type": "crafted"
+        },
+        {
+          "id": "crafted.stat_1037193709",
+          "text": "Adds # to # Cold Damage",
+          "type": "crafted"
+        },
+        {
+          "id": "crafted.stat_709508406",
+          "text": "Adds # to # Fire Damage",
+          "type": "crafted"
+        },
+        {
+          "id": "crafted.stat_2866361420",
+          "text": "#% increased Armour",
+          "type": "crafted"
+        },
+        {
+          "id": "crafted.stat_328541901",
+          "text": "# to Intelligence",
+          "type": "crafted"
+        },
+        {
+          "id": "crafted.stat_3217704906",
+          "text": "#% more Spell Damage",
+          "type": "crafted"
+        },
+        {
+          "id": "crafted.stat_789117908",
+          "text": "#% increased Mana Regeneration Rate",
+          "type": "crafted"
+        }
+      ]
+    },
+    {
+      "id": "enchant",
+      "label": "Enchant",
+      "entries": [
+        {
+          "id": "enchant.stat_328541901",
+          "text": "# to Intelligence",
+          "type": "enchant"
+        },
+        {
+          "id": "enchant.stat_4220027924",
+          "text": "#% to Cold Resistance",
+          "type": "enchant"
+        },
+        {
+          "id": "enchant.stat_1671376347",
+          "text": "#% to Lightning Resistance",
+          "type": "enchant"
+        },
+        {
+          "id": "enchant.stat_789117908",
+          "text": "#% increased Mana Regeneration Rate",
+          "type": "enchant"
+        },
+        {
+          "id": "enchant.stat_3299347043",
+          "text": "# to maximum Life",
+          "type": "enchant"
+        },
+        {
+          "id": "enchant.stat_1050105434",
+          "text": "# to maximum Mana",
+          "type": "enchant"
+        },
+        {
+          "id": "enchant.stat_2694482655",
+          "text": "#% to Critical Damage Bonus",
+          "type": "enchant"
+        },
+        {
+          "id": "enchant.stat_210067635",
+          "text": "#% increased Attack Speed (Local)",
+          "type": "enchant"
+        },
+        {
+          "id": "enchant.stat_3336890334",
+          "text": "Adds # to # Lightning Damage",
+          "type": "enchant"
+        },
+        {
+          "id": "enchant.stat_1037193709",
+          "text": "Adds # to # Cold Damage",
+          "type": "enchant"
+        },
+        {
+          "id": "enchant.stat_709508406",
+          "text": "Adds # to # Fire Damage",
+          "type": "enchant"
+        },
+        {
+          "id": "enchant.stat_1062208444",
+          "text": "#% increased Armour (Local)",
+          "type": "enchant"
+        },
+        {
+          "id": "enchant.stat_2866361420",
+          "text": "#% increased Armour",
+          "type": "enchant"
+        },
+        {
+          "id": "enchant.stat_1368271171",
+          "text": "Gain # Mana per enemy killed",
+          "type": "enchant"
+        },
+        {
+          "id": "enchant.stat_9187492",
+          "text": "# to Level of all Melee Skills",
+          "type": "enchant"
+        },
+        {
+          "id": "enchant.stat_2254480358",
+          "text": "# to Level of all Cold Spell Skills",
+          "type": "enchant"
+        }
+      ]
+    },
+    {
+      "id": "rune",
+      "label": "Augment",
+      "entries": [
+        {
+          "id": "rune.stat_2926029365",
+          "text": "Bonded: # to maximum Mana",
+          "type": "augment"
+        },
+        {
+          "id": "rune.stat_2280525771",
+          "text": "Bonded: # to maximum Life",
+          "type": "augment"
+        },
+        {
+          "id": "rune.stat_1671376347",
+          "text": "#% to Lightning Resistance",
+          "type": "augment"
+        },
+        {
+          "id": "rune.stat_4220027924",
+          "text": "#% to Cold Resistance",
+          "type": "augment"
+        },
+        {
+          "id": "rune.stat_3299347043",
+          "text": "# to maximum Life",
+          "type": "augment"
+        },
+        {
+          "id": "rune.stat_3336890334",
+          "text": "Adds # to # Lightning Damage",
+          "type": "augment"
+        },
+        {
+          "id": "rune.stat_789117908",
+          "text": "#% increased Mana Regeneration Rate",
+          "type": "augment"
+        },
+        {
+          "id": "rune.stat_1037193709",
+          "text": "Adds # to # Cold Damage",
+          "type": "augment"
+        },
+        {
+          "id": "rune.stat_1050105434",
+          "text": "# to maximum Mana",
+          "type": "augment"
+        },
+        {
+          "id": "rune.stat_709508406",
+          "text": "Adds # to # Fire Damage",
+          "type": "augment"
+        },
+        {
+          "id": "rune.stat_328541901",
+          "text": "# to Intelligence",
+          "type": "augment"
+        },
+        {
+          "id": "rune.stat_2694482655",
+          "text": "#% to Critical Damage Bonus",
+          "type": "augment"
+        },
+        {
+          "id": "rune.stat_210067635",
+          "text": "#% increased Attack Speed (Local)",
+          "type": "augment"
+        },
+        {
+          "id": "rune.stat_1368271171",
+          "text": "Gain # Mana per enemy killed",
+          "type": "augment"
+        },
+        {
+          "id": "rune.stat_681332047",
+          "text": "#% increased Attack Speed",
+          "type": "augment"
+        },
+        {
+          "id": "rune.stat_3484657501",
+          "text": "# to Armour (Local)",
+          "type": "augment"
+        },
+        {
+          "id": "rune.stat_1702195217",
+          "text": "#% to Block chance",
+          "type": "augment"
+        },
+        {
+          "id": "rune.stat_1940865751",
+          "text": "Adds # to # Physical Damage",
+          "type": "augment"
+        },
+        {
+          "id": "rune.stat_3325883026",
+          "text": "# Life Regeneration per second",
+          "type": "augment"
+        }
+      ]
+    },
+    {
+      "id": "desecrated",
+      "label": "Desecrated",
+      "entries": [
+        {
+          "id": "desecrated.stat_3299347043",
+          "text": "# to maximum Life",
+          "type": "desecrated"
+        },
+        {
+          "id": "desecrated.stat_1671376347",
+          "text": "#% to Lightning Resistance",
+          "type": "desecrated"
+        },
+        {
+          "id": "desecrated.stat_1050105434",
+          "text": "# to maximum Mana",
+          "type": "desecrated"
+        },
+        {
+          "id": "desecrated.stat_4220027924",
+          "text": "#% to Cold Resistance",
+          "type": "desecrated"
+        },
+        {
+          "id": "desecrated.stat_3484657501",
+          "text": "# to Armour (Local)",
+          "type": "desecrated"
+        },
+        {
+          "id": "desecrated.stat_1062208444",
+          "text": "#% increased Armour (Local)",
+          "type": "desecrated"
+        },
+        {
+          "id": "desecrated.stat_328541901",
+          "text": "# to Intelligence",
+          "type": "desecrated"
+        },
+        {
+          "id": "desecrated.stat_210067635",
+          "text": "#% increased Attack Speed (Local)",
+          "type": "desecrated"
+        },
+        {
+          "id": "desecrated.stat_681332047",
+          "text": "#% increased Attack Speed",
+          "type": "desecrated"
+        },
+        {
+          "id": "desecrated.stat_3336890334",
+          "text": "Adds # to # Lightning Damage",
+          "type": "desecrated"
+        },
+        {
+          "id": "desecrated.stat_1940865751",
+          "text": "Adds # to # Physical Damage",
+          "type": "desecrated"
+        },
+        {
+          "id": "desecrated.stat_709508406",
+          "text": "Adds # to # Fire Damage",
+          "type": "desecrated"
+        },
+        {
+          "id": "desecrated.stat_789117908",
+          "text": "#% increased Mana Regeneration Rate",
+          "type": "desecrated"
+        },
+        {
+          "id": "desecrated.stat_1037193709",
+          "text": "Adds # to # Cold Damage",
+          "type": "desecrated"
+        },
+        {
+          "id": "desecrated.stat_2694482655",
+          "text": "#% to Critical Damage Bonus",
+          "type": "desecrated"
+        },
+        {
+          "id": "desecrated.stat_1368271171",
+          "text": "Gain # Mana per enemy killed",
+          "type": "desecrated"
+        },
+        {
+          "id": "desecrated.stat_3325883026",
+          "text": "# Life Regeneration per second",
+          "type": "desecrated"
+        },
+        {
+          "id": "desecrated.stat_9187492",
+          "text": "# to Level of all Melee Skills",
+          "type": "desecrated"
+        },
+        {
+          "id": "desecrated.stat_2866361420",
+          "text": "#% increased Armour",
+          "type": "desecrated"
+        },
+        {
+          "id": "desecrated.stat_1702195217",
+          "text": "#% to Block chance",
+          "type": "desecrated"
+        },
+        {
+          "id": "desecrated.stat_2886964002",
+          "text": "#% more Spell Damage",
+          "type": "desecrated"
+        },
+        {
+          "id": "desecrated.stat_1263695895",
+          "text": "#% increased Light Radius",
+          "type": "desecrated"
+        },
+        {
+          "id": "desecrated.stat_586295982",
+          "text": "#% more Spell Damage",
+          "type": "desecrated"
+        },
+        {
+          "id": "desecrated.stat_809229260",
+          "text": "# to Armour",
+          "type": "desecrated"
+        },
+        {
+          "id": "desecrated.stat_3301100256",
+          "text": "#% increased Poison Duration on you",
+          "type": "desecrated"
+        },
+        {
+          "id": "desecrated.stat_3217704906",
+          "text": "#% more Spell Damage",
+          "type": "desecrated"
+        },
+        {
+          "id": "desecrated.stat_2254480358",
+          "text": "# to Level of all Cold Spell Skills",
+          "type": "desecrated"
+        }
+      ]
+    },
+    {
+      "id": "sanctum",
+      "label": "Sanctum",
+      "entries": [
+        {
+          "id": "sanctum.stat_1737465970",
+          "text": "#% increased Armour",
+          "type": "sanctum"
+        }
+      ]
+    }
+  ]
+}

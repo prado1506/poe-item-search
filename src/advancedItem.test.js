@@ -77,7 +77,7 @@ describe("advanced copied items", () => {
       "rune.stat_1671376347": { min: "18" },
       "explicit.stat_1050105434": { min: "62" },
       "explicit.stat_4015621042": { min: "49" },
-      "explicit.stat_3489782002": { min: "25" },
+      "explicit.stat_4052037485": { min: "25" },
       "explicit.stat_2891184298": { min: "27" },
       "explicit.stat_789117908": { min: "47" },
       "explicit.stat_124131830": { min: "2" },

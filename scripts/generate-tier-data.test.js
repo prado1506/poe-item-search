@@ -48,4 +48,17 @@ describe('generated tier data', () => {
     expect(tiers['explicit.stat_3261801346']).toBeDefined(); // Dexterity
     expect(tiers['explicit.stat_328541901']).toBeDefined();  // Intelligence
   });
+
+  test("uses PoE2 1.0 rolls", () => {
+    // Confirmed on live listings on 2026-12-30.
+    expect(tiers["explicit.stat_3299347043"].tiers["Body Armours"][0]).toMatchObject({ tier: 1, min: 225, max: 250 });
+    expect(tiers["explicit.stat_3299347043"].tiers.Rings[0]).toMatchObject({ tier: 1, min: 120, max: 139 });
+  });
+
+  test("keeps every hand-maintained stat and item class", () => {
+    const manual = JSON.parse(fs.readFileSync("scripts/manual-tiers.json", "utf-8"));
+    for (const [statId, entry] of Object.entries(manual)) {
+      expect(Object.keys(tiers[statId].tiers)).toEqual(expect.arrayContaining(Object.keys(entry.tiers)));
+    }
+  });
 });

@@ -7,8 +7,8 @@ import { Script } from "node:vm";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-// Sentry DSN for error tracking
-const SENTRY_DSN = "https://2f310e8a7b71228d08e5e09060ecdab9@o55934.ingest.us.sentry.io/4510637224558592";
+// Error reporting is off: with an empty DSN, Sentry never starts and nothing is sent.
+const SENTRY_DSN = "";
 
 // Read version from package.json
 const packageJson = JSON.parse(fs.readFileSync(path.resolve(__dirname, "package.json"), "utf-8"));
@@ -29,7 +29,7 @@ function extensionAssetsPlugin(): Plugin {
         manifest_version: 3,
         name: "Path of Exile 2 - Trading Buddy",
         version: APP_VERSION,
-        description: "Paste item text from PathOfExile2 to instantly search the trade site. Includes search history, bookmarks, and sort order.",
+        description: "Paste Path of Exile 2 item text to instantly search the trade site. Includes search history, bookmarks, and saved sort order.",
         icons: {
           "128": "assets/logo128.png",
         },

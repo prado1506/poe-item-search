@@ -22,13 +22,17 @@
  * rebuilt from the trade API via itemFormatter), it is returned unchanged.
  */
 
-const SEPARATOR = "--------";
+const SEPARATOR_RE = /^-{3,}$/;
 
 // A modifier annotation header line, e.g. "{ Prefix Modifier "..." (Tier: 3) — ... }".
 const HEADER_RE = /^\{.*\}$/;
 
 // Detects whether the text uses the new annotation-header format.
 const HAS_HEADERS_RE = /\{[^}]*\b(?:Modifier|Enhancement)\b[^}]*\}/;
+
+// Some advanced copies prefix property and rune lines with "## ".
+const PROPERTY_PREFIX_RE = /^##[ \t]+/;
+const HAS_PROPERTY_PREFIX_RE = /^##[ \t]+/m;
 
 // Detects an embedded roll range like "35(30-39)" or "6.45(6-6.9)" (incl. inverted).
 const HAS_RANGES_RE = /\d\((?:[+-]?\d)/;
@@ -39,7 +43,7 @@ const RANGE_RE =
 
 // Mods that already carry an inline tag must not be tagged again (e.g. runes).
 const INLINE_TAG_RE =
-  /\((?:implicit|fractured|desecrated|rune|enchant|crafted|augment)\)$/;
+  /\((?:implicit|explicit|fractured|desecrated|rune|enchant|crafted|mutated|augment)\)$/;
 
 function collapseRanges(line) {
   return line.replace(RANGE_RE, "$1");
@@ -47,11 +51,15 @@ function collapseRanges(line) {
 
 function typeFromHeader(header) {
   const lower = header.toLowerCase();
+  if (/^\{\s*enhancement\s*\}$/.test(lower)) return "enchant";
   if (lower.includes("implicit")) return "implicit";
   if (lower.includes("desecrated")) return "desecrated";
   if (lower.includes("fractured")) return "fractured";
-  // Prefix / Suffix / Unique / Crafted / Corruption Enhancement -> explicit
-  return "explicit";
+  if (/\b(?:prefix|suffix|explicit|unique|crafted)\b|^\{\s*corruption enhancement\b/.test(lower)) {
+    return "explicit";
+  }
+  // Unknown headers must not leak into ordinary explicit searches.
+  return "excluded";
 }
 
 export function normalizeItemText(text) {
@@ -59,7 +67,11 @@ export function normalizeItemText(text) {
     return text;
   }
 
-  if (!HAS_HEADERS_RE.test(text) && !HAS_RANGES_RE.test(text)) {
+  if (
+    !HAS_HEADERS_RE.test(text) &&
+    !HAS_RANGES_RE.test(text) &&
+    !HAS_PROPERTY_PREFIX_RE.test(text)
+  ) {
     return text;
   }
 
@@ -70,7 +82,7 @@ export function normalizeItemText(text) {
   for (const line of lines) {
     const trimmed = line.trim();
 
-    if (trimmed === SEPARATOR || trimmed === "") {
+    if (SEPARATOR_RE.test(trimmed) || trimmed === "") {
       // Separators and blank lines end the current modifier block.
       currentType = null;
       out.push(line);
@@ -83,15 +95,21 @@ export function normalizeItemText(text) {
       continue;
     }
 
-    let processed = collapseRanges(line);
+    if (currentType === "excluded") {
+      out.push("");
+      continue;
+    }
+
+    let processed = collapseRanges(line.replace(PROPERTY_PREFIX_RE, ""));
 
     const needsTag =
       currentType === "implicit" ||
+      currentType === "enchant" ||
       currentType === "desecrated" ||
       currentType === "fractured";
 
     if (needsTag && !INLINE_TAG_RE.test(processed.trim())) {
-      processed = `${processed} (${currentType})`;
+      processed = `${processed.trimEnd()} (${currentType})`;
     }
 
     out.push(processed);

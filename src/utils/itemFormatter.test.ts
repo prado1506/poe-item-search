@@ -1,5 +1,8 @@
 import { describe, test, expect } from "bun:test";
 import { formatItemText } from "./itemFormatter";
+import { getCategoryFromItemText } from "@/itemClass.js";
+import { getSearchQuery } from "@/item.js";
+import stats from "../../tests/fixtures/stats.json";
 import type { TradeItem } from "@/types/tradeItem";
 
 describe("itemFormatter", () => {
@@ -473,5 +476,77 @@ describe("itemFormatter", () => {
         "Note: ~b/o 50 divine",
       ].join("\n")
     );
+  });
+});
+
+describe("itemFormatter - current trade API responses", async () => {
+  const gloves = (await Bun.file("tests/fixtures/gloves.json").json()).result[0].item as TradeItem;
+  const liveModifiers = await Bun.file("tests/fixtures/api-structured-modifiers.json").json() as Pick<TradeItem, "implicitMods" | "explicitMods">;
+  const modern = (item: TradeItem) => formatItemText(item, { mode: "modern" });
+
+  test.each([
+    ["Ring", "Rings", "accessory.ring"],
+    ["Rings", "Rings", "accessory.ring"],
+    ["Gloves", "Gloves", "armour.gloves"],
+    ["Staff", "Staves", "weapon.staff"],
+    ["Quarterstaff", "Quarterstaves", "weapon.warstaff"],
+    ["Focus", "Foci", "armour.focus"],
+    ["Foci", "Foci", "armour.focus"],
+    ["Body Armour", "Body Armours", "armour.chest"],
+  ])("preserves the category when copying %s items", (propertyName, itemClass, category) => {
+    const result = modern({ ...gloves, properties: [{ name: propertyName, values: [], displayMode: 0 }] });
+    expect(result.split("\n")[0]).toBe(`Item Class: ${itemClass}`);
+    expect(getCategoryFromItemText(result)).toBe(category);
+  });
+
+  test("copies structured modifiers, including desecrated entries inside explicitMods", () => {
+    const item: TradeItem = { ...gloves, ...liveModifiers, extended: undefined };
+    const result = modern(item);
+    expect(result).toContain('{ Prefix Modifier "Blue" (Tier: 2) }\n+161(150-164) to maximum Mana');
+    expect(result).toContain('{ Suffix Modifier "of the Kaleidoscope" (Tier: 3) }\n+10(9-11)% to all Elemental Resistances');
+    expect(result).toContain('{ Desecrated Prefix Modifier "Soul Stealer\'s" }\nSpells Gain 10(8-12)% of Damage as extra Chaos Damage');
+    expect(result).not.toContain("[object Object]");
+    expect(result).not.toContain("undefined");
+    expect(getSearchQuery(result, stats).stats.flatMap(group => group.filters))
+      .toContainEqual({ id: "explicit.stat_1050105434", value: { min: "161" } });
+  });
+
+  test("pasting a modern copy searches the same filters as a legacy copy", () => {
+    const expected = getSearchQuery(formatItemText(gloves), stats);
+    expect(getSearchQuery(modern(gloves), stats)).toEqual(expected);
+    expect(getSearchQuery(modern(gloves).replace(/\n/g, "\r\n"), stats)).toEqual(expected);
+  });
+
+  test("flags and domains preserve modifier types without optional metadata", () => {
+    const result = modern({
+      ...gloves,
+      explicitMods: [
+        { description: "+25 to maximum Energy Shield", flags: { desecrated: true }, domain: "explicit" },
+        { description: "+12 to Intelligence", domain: "desecrated" },
+        { description: "+2 to Level of all Melee Skills", flags: { fractured: true }, domain: "explicit" },
+      ],
+      fracturedMods: undefined, desecratedMods: undefined, extended: undefined,
+    });
+    expect(result).toContain("{ Desecrated Prefix Modifier }\n+25 to maximum Energy Shield");
+    expect(result).toContain("{ Desecrated Prefix Modifier }\n+12 to Intelligence");
+    expect(result).toContain("{ Fractured Prefix Modifier }\n+2 to Level of all Melee Skills");
+  });
+
+  test("shows positive bounds when negative API increases are displayed as reductions", () => {
+    const result = modern({
+      ...gloves,
+      explicitMods: [{
+        description: "Deferring Favours at Ritual Altars in Map costs 26% reduced Tribute",
+        mods: [{ name: "of Devotion", tier: "S1", level: 1, magnitudes: [{ min: "-30", max: "-20" }] }],
+      }],
+    });
+    expect(result).toContain("costs 26(30-20)% reduced Tribute");
+  });
+
+  test("tags every multiline rune stat so none is searched as an explicit modifier", () => {
+    const result = modern({ ...gloves, explicitMods: [], runeMods: ["+60 to maximum Mana\n+20 to maximum Energy Shield"] });
+    expect(result).toContain("+60 to maximum Mana (rune)\n+20 to maximum Energy Shield (rune)");
+    expect(getSearchQuery(result, stats).stats.flatMap(group => group.filters).map(filter => filter.id))
+      .not.toContain("explicit.stat_1050105434");
   });
 });

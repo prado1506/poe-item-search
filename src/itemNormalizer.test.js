@@ -1,5 +1,7 @@
 import { expect, test, describe } from "bun:test";
 import { normalizeItemText } from "./itemNormalizer.js";
+import { matchStatsOnItem } from "./item.js";
+import { addRegexToStats } from "./stat.js";
 
 describe("normalizeItemText - roll range collapsing (0.5 format)", () => {
   test("collapses simple integer roll range to the rolled value", () => {
@@ -161,5 +163,57 @@ describe("normalizeItemText - backward compatibility (legacy / API format)", () 
   test("empty / non-string input is passed through", () => {
     expect(normalizeItemText("")).toBe("");
     expect(normalizeItemText(undefined)).toBe(undefined);
+  });
+});
+
+describe("normalizeItemText - header boundaries and stat matching", () => {
+  const lifeStats = addRegexToStats({ result: [{ entries: [
+    { id: "explicit.life", text: "# to maximum Life", type: "explicit" },
+    { id: "implicit.life", text: "# to maximum Life", type: "implicit" },
+    { id: "enchant.life", text: "# to maximum Life", type: "enchant" },
+    { id: "fractured.life", text: "# to maximum Life", type: "fractured" },
+    { id: "desecrated.life", text: "# to maximum Life", type: "desecrated" },
+  ] }] });
+  const ids = (item) => matchStatsOnItem(item, lifeStats).map(({ id }) => id);
+
+  test.each(["--------", "-------------", "", "   "])("resets header context at %j", (boundary) => {
+    expect(normalizeItemText(`{ Implicit Modifier }\n+25 to maximum Life\n${boundary}\n+40 to maximum Life`))
+      .toBe(`+25 to maximum Life (implicit)\n${boundary}\n+40 to maximum Life`);
+  });
+
+  test.each(["implicit", "explicit", "desecrated", "rune", "crafted", "fractured", "mutated", "enchant"])(
+    "preserves existing %s labels under an implicit header", (tag) => {
+      expect(normalizeItemText(`{ Implicit Modifier }\n+25 to maximum Life (${tag})`))
+        .toBe(`+25 to maximum Life (${tag})`);
+    },
+  );
+
+  test.each([
+    ["Prefix Modifier", "explicit.life"],
+    ["Suffix Modifier", "explicit.life"],
+    ["Explicit Modifier", "explicit.life"],
+    ["Unique Modifier", "explicit.life"],
+    ["Crafted Prefix Modifier", "explicit.life"],
+    ["Corruption Enhancement", "explicit.life"],
+    ["Fractured Suffix Modifier", "fractured.life"],
+    ["Desecrated Prefix Modifier", "desecrated.life"],
+    ["Implicit Modifier", "implicit.life"],
+    ["Enhancement", "enchant.life"],
+  ])("%s lines match %s with LF and CRLF", (header, id) => {
+    const item = `{ ${header} }\n+25(20-30) to maximum Life`;
+    expect(ids(item)).toEqual([id]);
+    expect(ids(item.replace(/\n/g, "\r\n"))).toEqual([id]);
+  });
+
+  test.each(["Rune Modifier", "Enchantment Modifier", "Future Modifier", "Something else"])(
+    "%s contents cannot leak into explicit matches", (header) => {
+      expect(ids(`{ Implicit Modifier }\n+25 to maximum Life\n{ ${header} }\n+40 to maximum Life`))
+        .toEqual(["implicit.life"]);
+    },
+  );
+
+  test("drops the property prefix written by other versions of the extension", () => {
+    expect(normalizeItemText("## Armour: 100\n{ Prefix Modifier }\n+25 to maximum Life"))
+      .toBe("Armour: 100\n+25 to maximum Life");
   });
 });

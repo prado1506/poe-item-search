@@ -22,66 +22,41 @@ export interface TradeItemSocket {
   attr?: string; // Socket attribute (S for skill, etc.)
 }
 
+export interface TradeItemModMagnitude {
+  hash?: string;
+  min: string;
+  max: string;
+}
+
 export interface TradeItemExtendedMod {
-  name: string;
-  tier: string;
-  level: number;
-  magnitudes: {
-    hash?: string;
-    min: string;
-    max: string;
-  }[];
+  name?: string;
+  tier?: string;
+  level?: number;
+  magnitudes?: TradeItemModMagnitude[];
 }
 
-/**
- * Object-form mod entry returned by the newer PoE2 trade API. The mod arrays
- * (explicitMods, implicitMods, ...) used to be plain strings; they now hold
- * objects that embed the display text, a stat hash, category flags and the
- * affix metadata (name/tier/magnitudes) that previously lived in extended.mods.
- */
-export interface TradeItemModObject {
-  description?: string;
-  hash?: string; // e.g. "stat.fractured.stat_1573130764"
-  flags?: {
-    fractured?: boolean;
-    crafted?: boolean;
-    [key: string]: boolean | undefined;
-  };
-  mods?: Array<{
-    name?: string;
-    tier?: string;
-    level?: number;
-    magnitudes?: Array<{ hash?: string; min: string; max: string }>;
-  }>;
+export type TradeItemModType = "explicit" | "implicit" | "fractured" | "desecrated" | "rune" | "enchant" | "crafted" | "mutated";
+
+// Current trade responses put each stat's metadata alongside its description.
+// Older responses instead provide string lines plus extended.mods/hashes.
+export interface TradeItemStructuredMod {
+  description: string;
+  domain?: TradeItemModType;
+  hash?: string;
+  flags?: Partial<Record<"desecrated" | "fractured" | "crafted" | "mutated", boolean>>;
+  mods?: TradeItemExtendedMod[];
 }
 
-/** A mod entry is either the legacy string form or the new object form. */
-export type TradeItemMod = string | TradeItemModObject;
+export type TradeItemMod = string | TradeItemStructuredMod;
 
 export interface TradeItemExtended {
   ar?: number; // Armour
   ev?: number; // Evasion
   es?: number; // Energy Shield
-  mods?: {
-    explicit?: TradeItemExtendedMod[];
-    implicit?: TradeItemExtendedMod[];
-    fractured?: TradeItemExtendedMod[];
-    desecrated?: TradeItemExtendedMod[];
-    rune?: TradeItemExtendedMod[];
-    enchant?: TradeItemExtendedMod[];
-  };
-  // Maps each stat hash to the affix (group) index that produced it. Stats that
-  // share an index belong to the same affix (hybrids). Present per category.
-  hashes?: {
-    explicit?: [string, number[] | null][];
-    implicit?: [string, number[] | null][];
-    fractured?: [string, number[] | null][];
-    desecrated?: [string, number[] | null][];
-    crafted?: [string, number[] | null][];
-    rune?: [string, number[] | null][];
-    enchant?: [string, number[] | null][];
-    pseudo?: [string, number[] | null][];
-  };
+  mods?: Partial<Record<TradeItemModType, TradeItemExtendedMod[]>>;
+  // Hash entries follow displayed stat order; their indices refer to mods,
+  // whose order can differ. A stat can combine multiple mods or have no index.
+  hashes?: Partial<Record<TradeItemModType, [string, number[] | null][]>>;
 }
 
 export interface TradeItem {

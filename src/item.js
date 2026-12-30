@@ -1,8 +1,9 @@
 import { addRegexToStats } from "./stat.js";
 import { buildTypeFilters } from "./itemClass.js";
 import { normalizeItemText } from "./itemNormalizer.js";
+import { buildPropertyFilters } from "./itemProperties.js";
 
-export function getSearchQuery(item, stats) {
+export function getSearchQuery(item, stats, { poe2 = true } = {}) {
   const query = {};
 
   // Normalize 0.5+ in-game item text (roll ranges + modifier headers) to the
@@ -17,14 +18,28 @@ export function getSearchQuery(item, stats) {
   }
 
   if (!unique) {
-    const typeFilters = buildTypeFilters(item);
-    if (typeFilters) {
-      query.filters = typeFilters;
+    // Normal items have a base name directly after rarity. Magic names include
+    // affixes, so those searches keep matching by category and modifiers.
+    const normalName = item.match(/^Rarity: Normal[ \t]*\r?\n([^\r\n]+)/m)?.[1].trim();
+    if (normalName && !/^-{3,}$/.test(normalName)) {
+      // Quality can decorate the copied name; the API requires the base type.
+      query.type = normalName.replace(/^(?:Superior|Exceptional) /, "");
     }
+
+    const filters = buildPropertyFilters(item, { poe2 });
+    const categoryFilters = buildTypeFilters(item);
+    if (categoryFilters) {
+      filters.type_filters = { filters: {
+        ...categoryFilters.type_filters.filters,
+        ...filters.type_filters?.filters,
+      } };
+    }
+    if (Object.keys(filters).length > 0) query.filters = filters;
   }
 
   // ✅ NOVO: Adicionar equipment filters
-  const equipmentStats = extractEquipmentStats(item);
+  // equipment_filters only exists in the PoE2 trade API.
+  const equipmentStats = poe2 ? extractEquipmentStats(item) : null;
   if (equipmentStats) {
     if (!query.filters) query.filters = {};
     query.filters.equipment_filters = {
@@ -355,7 +370,7 @@ export function getSearchQuery(item, stats) {
       });
     });
 
-    Object.entries(attributeIds).forEach(([type, id]) => {
+    Object.values(attributeIds).forEach((id) => {
       if (!attributeStats.find((stat) => stat.id === id)) {
         attributeFilters.push({
           id,
@@ -679,57 +694,61 @@ function getAttributesFromText(text) {
 }
 
 export function matchStatsOnItem(item, stats) {
+  const normalizedItem = normalizeItemText(item);
   const matched = [];
   for (const category of stats.result) {
     for (const entry of category.entries) {
       if (
         !entry ||
-        !["explicit", "implicit", "fractured", "desecrated", "rune", "augment"].includes(entry.type)
+        !["explicit", "implicit", "fractured", "desecrated", "rune", "augment", "enchant"].includes(entry.type)
       ) {
         continue;
       }
 
-      let m;
-      while ((m = entry.regex.exec(item)) !== null) {
-        if (m.index === entry.regex.lastIndex) {
-          entry.regex.lastIndex++;
-        }
-
-        const capturedValues = [];
-        for (let i = 1; i < m.length; i++) {
-          if (m[i] !== undefined) {
-            capturedValues.push(parseFloat(m[i]));
+      for (const [regex, multiplier] of [[entry.regex, 1], [entry.reducedRegex, -1]]) {
+        if (!regex) continue;
+        let m;
+        while ((m = regex.exec(normalizedItem)) !== null) {
+          // This is necessary to avoid infinite loops with zero-width matches
+          if (m.index === regex.lastIndex) {
+            regex.lastIndex++;
           }
+
+          const capturedValues = [];
+          for (let i = 1; i < m.length; i++) {
+            if (m[i] !== undefined) {
+              capturedValues.push(parseFloat(m[i]));
+            }
+          }
+
+          // Fixed modifiers are existence filters; option stats require a choice
+          // and cannot be inferred from their text alone.
+          if (capturedValues.length === 0 && entry.option) {
+            continue;
+          }
+
+          // Range stats (e.g. Adds X to Y) use the average as a number; single
+          // values stay strings. Fixed modifiers have no numeric value.
+          let statValue;
+          if (capturedValues.length === 2) {
+            statValue = multiplier * (capturedValues[0] + capturedValues[1]) / 2;
+          } else if (capturedValues.length > 0) {
+            statValue = multiplier === 1 ? m[1].replace(/^\+/, "") : String(-capturedValues[0]);
+          }
+
+          matched.push({
+            ...entry,
+            text: stripTag(entry.text, entry.type),
+            ...(statValue !== undefined && { value: { [entry.valueBound ?? "min"]: statValue } }),
+          });
         }
-        if (capturedValues.length === 0) continue;
-
-        let minValue;
-        if (capturedValues.length === 2) {
-          // Range stats (e.g. Adds X to Y): use the average as a number
-          minValue = (capturedValues[0] + capturedValues[1]) / 2;
-        } else {
-          // Single value: keep as string for backwards compatibility with fixtures/tests
-          minValue = m[1];
-        }
-
-        const cleanText = stripTag(entry.text, entry.type);
-
-        const matchedEntry = {
-          ...entry,
-          text: cleanText,
-          value: { min: minValue },
-        };
-
-        matched.push(matchedEntry);
       }
     }
   }
 
-  const uniqueMatched = matched.filter(
+  return matched.filter(
     (entry, index, self) =>
       index ===
       self.findIndex((e) => e.text === entry.text && e.type === entry.type)
   );
-
-  return uniqueMatched;
 }

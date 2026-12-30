@@ -7,9 +7,9 @@ import type {
   TradeItem,
   TradeItemExtendedMod,
   TradeItemMod,
-  TradeItemModObject,
   TradeItemProperty,
   TradeItemRequirement,
+  TradeItemStructuredMod,
 } from "@/types/tradeItem";
 
 type ModCategory =
@@ -21,6 +21,9 @@ type ModCategory =
 
 const CLASS_NORMALYZER: Record<string, string> = {
   "Quarterstaff": "Quarterstaves",
+  "Staff": "Staves",
+  "Focus": "Foci",
+  "Foci": "Foci",
 };
 
 const SEPARATOR = "--------";
@@ -60,7 +63,7 @@ function stripBracketNotation(text: unknown): string {
  * The newer PoE2 trade API returns mod entries as objects instead of strings.
  * These helpers normalize either form so the rest of the formatter is agnostic.
  */
-function isModObject(mod: TradeItemMod): mod is TradeItemModObject {
+function isModObject(mod: TradeItemMod): mod is TradeItemStructuredMod {
   return typeof mod === "object" && mod !== null;
 }
 
@@ -91,6 +94,7 @@ function getModMeta(mod: TradeItemMod): TradeItemExtendedMod | undefined {
 function getModCategory(mod: TradeItemMod, fallback: ModCategory): ModCategory {
   if (!isModObject(mod)) return fallback;
   if (mod.flags?.fractured) return "fractured";
+  if (mod.flags?.desecrated) return "desecrated";
   if (mod.flags?.crafted) return "crafted";
 
   const hash = mod.hash ?? "";
@@ -99,6 +103,7 @@ function getModCategory(mod: TradeItemMod, fallback: ModCategory): ModCategory {
   if (hash.includes(".desecrated.")) return "desecrated";
   if (hash.includes(".crafted.")) return "crafted";
   if (hash.includes(".explicit.")) return "explicit";
+  if (MOD_CATEGORY_ORDER.includes(mod.domain as ModCategory)) return mod.domain as ModCategory;
   return fallback;
 }
 
@@ -249,7 +254,12 @@ function pluralizeItemClass(itemClass: string): string {
  */
 function formatMod(mod: TradeItemMod, suffix?: string): string {
   const cleanMod = stripBracketNotation(getModText(mod));
-  return suffix ? `${cleanMod} (${suffix})` : cleanMod;
+  if (!suffix) return cleanMod;
+  // Tag every line: an untagged line would be searched as an explicit modifier.
+  return cleanMod
+    .split(/\r?\n/)
+    .map((line) => `${line} (${suffix})`)
+    .join("\n");
 }
 
 function inferAffixKind(name?: string): "Prefix" | "Suffix" {
@@ -313,8 +323,19 @@ function addMagnitudeRanges(
     // therefore base = ceil(shown / q), clamped back into the range.
     let base = value;
     const num = parseFloat(value);
-    const min = parseFloat(magnitude.min);
-    const max = parseFloat(magnitude.max);
+    let { min: shownMin, max: shownMax } = magnitude;
+    // Negative API increases are displayed as positive reductions in item text.
+    if (
+      num > 0 &&
+      parseFloat(shownMin) <= 0 &&
+      parseFloat(shownMax) <= 0 &&
+      /\b(?:reduced|less)\b/.test(mod)
+    ) {
+      shownMin = shownMin.replace(/^-/, "");
+      shownMax = shownMax.replace(/^-/, "");
+    }
+    const min = Math.min(parseFloat(shownMin), parseFloat(shownMax));
+    const max = Math.max(parseFloat(shownMin), parseFloat(shownMax));
     if (
       qualityMultiplier > 1 &&
       !Number.isNaN(num) &&
@@ -326,11 +347,11 @@ function addMagnitudeRanges(
       base = (value.startsWith("+") ? "+" : "") + reversed;
     }
 
-    if (magnitude.min === magnitude.max && magnitude.min === base) {
+    if (shownMin === shownMax && shownMin === base) {
       return base;
     }
 
-    return `${base}(${magnitude.min}-${magnitude.max})`;
+    return `${base}(${shownMin}-${shownMax})`;
   });
 }
 
@@ -406,7 +427,7 @@ function formatModernHeader(
   modData?: TradeItemExtendedMod
 ): string {
   const label = buildHeaderLabel(category, modData);
-  const name = modData?.name ? ` \"${modData.name}\"` : "";
+  const name = modData?.name ? ` "${modData.name}"` : "";
   const normalizedTier = modData?.tier?.match(/(\d+)$/)?.[1] ?? modData?.tier;
   const tier = normalizedTier ? ` (Tier: ${normalizedTier})` : "";
 

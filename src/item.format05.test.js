@@ -22,7 +22,11 @@ describe("getSearchQuery - PoE 0.5 in-game item format", () => {
     expect(getSearchQuery(amulet, stats)).toStrictEqual({
       filters: {
         type_filters: {
-          filters: { category: { option: "accessory.amulet" } },
+          filters: {
+            category: { option: "accessory.amulet" },
+            rarity: { option: "magic" },
+            ilvl: { min: 10 },
+          },
         },
       },
       stats: [

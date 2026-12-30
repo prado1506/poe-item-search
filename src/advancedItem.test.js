@@ -70,9 +70,11 @@ describe("advanced copied items", () => {
       type_filters: { filters: { category: { option: "armour.focus" } } },
       equipment_filters: { filters: { es: { min: 143 } }, disabled: false },
     });
-    expect(query.stats).toHaveLength(1);
+    expect(query.stats).toHaveLength(2);
     expect(query.stats[0].type).toBe("and");
-    expect(query.stats[0].filters).toHaveLength(7);
+    expect(query.stats[0].filters).toHaveLength(6);
+    expect(query.stats[1]).toMatchObject({ type: "count", value: { min: 1 } });
+    expect(query.stats[1].filters[0]).toEqual({ id: "explicit.stat_124131830", value: { min: "2" } });
     expect(valuesById(query.stats[0].filters)).toEqual({
       "rune.stat_1671376347": { min: "18" },
       "explicit.stat_1050105434": { min: "62" },
@@ -80,7 +82,6 @@ describe("advanced copied items", () => {
       "explicit.stat_4052037485": { min: "25" },
       "explicit.stat_2891184298": { min: "27" },
       "explicit.stat_789117908": { min: "47" },
-      "explicit.stat_124131830": { min: "2" },
     });
   });
 

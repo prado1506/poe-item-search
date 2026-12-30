@@ -30,6 +30,21 @@
           "type": "explicit"
         },
         {
+          "id": "explicit.stat_3917489142",
+          "text": "#% increased Rarity of Items found",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3261801346",
+          "text": "# to Dexterity",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_4080418644",
+          "text": "# to Strength",
+          "type": "explicit"
+        },
+        {
           "id": "explicit.stat_3325883026",
           "text": "# Life Regeneration per second",
           "type": "explicit"
@@ -40,8 +55,18 @@
           "type": "explicit"
         },
         {
+          "id": "explicit.stat_2974417149",
+          "text": "#% increased Spell Damage",
+          "type": "explicit"
+        },
+        {
           "id": "explicit.stat_1368271171",
           "text": "Gain # Mana per enemy killed",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3981240776",
+          "text": "# to Spirit",
           "type": "explicit"
         },
         {
@@ -67,6 +92,11 @@
         {
           "id": "explicit.stat_3336890334",
           "text": "Adds # to # Lightning Damage",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_1379411836",
+          "text": "# to all Attributes",
           "type": "explicit"
         },
         {
@@ -110,6 +140,11 @@
           "type": "explicit"
         },
         {
+          "id": "explicit.stat_124131830",
+          "text": "# to Level of all Spell Skills",
+          "type": "explicit"
+        },
+        {
           "id": "explicit.stat_3301100256",
           "text": "#% increased Poison Duration on you",
           "type": "explicit"
@@ -135,13 +170,38 @@
           "type": "explicit"
         },
         {
+          "id": "explicit.stat_538848803",
+          "text": "# to Strength and Dexterity",
+          "type": "explicit"
+        },
+        {
           "id": "explicit.stat_3217704906",
           "text": "#% more Spell Damage",
           "type": "explicit"
         },
         {
+          "id": "explicit.stat_1535626285",
+          "text": "# to Strength and Intelligence",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2300185227",
+          "text": "# to Dexterity and Intelligence",
+          "type": "explicit"
+        },
+        {
           "id": "explicit.stat_1799735797",
           "text": "Freeze you inflict can be Consumed # times before being removed",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2897413282",
+          "text": "# to all Attributes",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2704225257",
+          "text": "# to Spirit",
           "type": "explicit"
         }
       ]
@@ -150,6 +210,16 @@
       "id": "implicit",
       "label": "Implicit",
       "entries": [
+        {
+          "id": "implicit.stat_3917489142",
+          "text": "#% increased Rarity of Items found",
+          "type": "implicit"
+        },
+        {
+          "id": "implicit.stat_3981240776",
+          "text": "# to Spirit",
+          "type": "implicit"
+        },
         {
           "id": "implicit.stat_4220027924",
           "text": "#% to Cold Resistance",
@@ -166,13 +236,28 @@
           "type": "implicit"
         },
         {
+          "id": "implicit.stat_1379411836",
+          "text": "# to all Attributes",
+          "type": "implicit"
+        },
+        {
           "id": "implicit.stat_3299347043",
           "text": "# to maximum Life",
           "type": "implicit"
         },
         {
+          "id": "implicit.stat_3261801346",
+          "text": "# to Dexterity",
+          "type": "implicit"
+        },
+        {
           "id": "implicit.stat_328541901",
           "text": "# to Intelligence",
+          "type": "implicit"
+        },
+        {
+          "id": "implicit.stat_4080418644",
+          "text": "# to Strength",
           "type": "implicit"
         },
         {
@@ -247,8 +332,23 @@
           "type": "fractured"
         },
         {
+          "id": "fractured.stat_3261801346",
+          "text": "# to Dexterity",
+          "type": "fractured"
+        },
+        {
           "id": "fractured.stat_3325883026",
           "text": "# Life Regeneration per second",
+          "type": "fractured"
+        },
+        {
+          "id": "fractured.stat_3917489142",
+          "text": "#% increased Rarity of Items found",
+          "type": "fractured"
+        },
+        {
+          "id": "fractured.stat_4080418644",
+          "text": "# to Strength",
           "type": "fractured"
         },
         {
@@ -307,6 +407,16 @@
           "type": "fractured"
         },
         {
+          "id": "fractured.stat_2974417149",
+          "text": "#% increased Spell Damage",
+          "type": "fractured"
+        },
+        {
+          "id": "fractured.stat_3981240776",
+          "text": "# to Spirit",
+          "type": "fractured"
+        },
+        {
           "id": "fractured.stat_2694482655",
           "text": "#% to Critical Damage Bonus",
           "type": "fractured"
@@ -322,8 +432,18 @@
           "type": "fractured"
         },
         {
+          "id": "fractured.stat_124131830",
+          "text": "# to Level of all Spell Skills",
+          "type": "fractured"
+        },
+        {
           "id": "fractured.stat_681332047",
           "text": "#% increased Attack Speed",
+          "type": "fractured"
+        },
+        {
+          "id": "fractured.stat_1379411836",
+          "text": "# to all Attributes",
           "type": "fractured"
         },
         {
@@ -354,6 +474,16 @@
         {
           "id": "fractured.stat_3217704906",
           "text": "#% more Spell Damage",
+          "type": "fractured"
+        },
+        {
+          "id": "fractured.stat_2897413282",
+          "text": "# to all Attributes",
+          "type": "fractured"
+        },
+        {
+          "id": "fractured.stat_2704225257",
+          "text": "# to Spirit",
           "type": "fractured"
         }
       ]
@@ -651,6 +781,11 @@
           "type": "desecrated"
         },
         {
+          "id": "desecrated.stat_3917489142",
+          "text": "#% increased Rarity of Items found",
+          "type": "desecrated"
+        },
+        {
           "id": "desecrated.stat_1050105434",
           "text": "# to maximum Mana",
           "type": "desecrated"
@@ -658,6 +793,11 @@
         {
           "id": "desecrated.stat_4220027924",
           "text": "#% to Cold Resistance",
+          "type": "desecrated"
+        },
+        {
+          "id": "desecrated.stat_3981240776",
+          "text": "# to Spirit",
           "type": "desecrated"
         },
         {
@@ -673,6 +813,11 @@
         {
           "id": "desecrated.stat_328541901",
           "text": "# to Intelligence",
+          "type": "desecrated"
+        },
+        {
+          "id": "desecrated.stat_3261801346",
+          "text": "# to Dexterity",
           "type": "desecrated"
         },
         {
@@ -696,6 +841,16 @@
           "type": "desecrated"
         },
         {
+          "id": "desecrated.stat_2974417149",
+          "text": "#% increased Spell Damage",
+          "type": "desecrated"
+        },
+        {
+          "id": "desecrated.stat_4080418644",
+          "text": "# to Strength",
+          "type": "desecrated"
+        },
+        {
           "id": "desecrated.stat_709508406",
           "text": "Adds # to # Fire Damage",
           "type": "desecrated"
@@ -711,8 +866,23 @@
           "type": "desecrated"
         },
         {
+          "id": "desecrated.stat_538848803",
+          "text": "# to Strength and Dexterity",
+          "type": "desecrated"
+        },
+        {
           "id": "desecrated.stat_2694482655",
           "text": "#% to Critical Damage Bonus",
+          "type": "desecrated"
+        },
+        {
+          "id": "desecrated.stat_1535626285",
+          "text": "# to Strength and Intelligence",
+          "type": "desecrated"
+        },
+        {
+          "id": "desecrated.stat_2300185227",
+          "text": "# to Dexterity and Intelligence",
           "type": "desecrated"
         },
         {
@@ -723,6 +893,11 @@
         {
           "id": "desecrated.stat_3325883026",
           "text": "# Life Regeneration per second",
+          "type": "desecrated"
+        },
+        {
+          "id": "desecrated.stat_1379411836",
+          "text": "# to all Attributes",
           "type": "desecrated"
         },
         {
@@ -761,6 +936,11 @@
           "type": "desecrated"
         },
         {
+          "id": "desecrated.stat_124131830",
+          "text": "# to Level of all Spell Skills",
+          "type": "desecrated"
+        },
+        {
           "id": "desecrated.stat_3301100256",
           "text": "#% increased Poison Duration on you",
           "type": "desecrated"
@@ -773,6 +953,11 @@
         {
           "id": "desecrated.stat_2254480358",
           "text": "# to Level of all Cold Spell Skills",
+          "type": "desecrated"
+        },
+        {
+          "id": "desecrated.stat_2704225257",
+          "text": "# to Spirit",
           "type": "desecrated"
         }
       ]

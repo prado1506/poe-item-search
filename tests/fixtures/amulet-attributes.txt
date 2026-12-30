@@ -1,0 +1,26 @@
+Item Class: Amulets
+Rarity: Rare
+Agony Pendant
+Gold Amulet
+--------
+Requires: Level 60
+--------
+Item Level: 80
+--------
+{ Implicit Modifier }
+16(12-20)% increased Rarity of Items found
+--------
+{ Prefix Modifier "Countess'" (Tier: 1) }
++50(47-50) to Spirit
+{ Prefix Modifier "Healthy" (Tier: 8) — Life }
++24(20-29) to maximum Life
+{ Prefix Modifier "Incanter's" (Tier: 1) — Damage, Caster }
+41(42-48)% increased Spell Damage
+{ Fractured Suffix Modifier "of the Multiverse" (Tier: 2) — Attribute }
++21(21-22) to all Attributes
+{ Suffix Modifier "of the Mage" (Tier: 3) — Caster, Gem }
++1 to Level of all Spell Skills
+{ Desecrated Suffix Modifier "of Kurgal" (Tier: 1) — Attribute }
++14(9-15) to Dexterity and Intelligence
+--------
+Fractured Item

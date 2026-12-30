@@ -153,21 +153,16 @@ test("unique", () => {
             }),
           ]),
         }),
-        // Strength in weighted attribute filter
+        // Strength counts toward the total attributes pseudo stat
         expect.objectContaining({
-          type: "weight",
+          type: "and",
           filters: expect.arrayContaining([
-            expect.objectContaining({
-              id: "explicit.stat_4080418644",
-              value: { weight: 1, min: 13 },
-              disabled: false,
-            }),
+            { id: "pseudo.pseudo_total_attributes", value: { min: 13 } },
           ]),
-          value: { min: 13 },
         }),
         // Cold damage now in spell damage weighted filter
         expect.objectContaining({
-          type: "weight",
+          type: "weight2",
           filters: expect.arrayContaining([
             expect.objectContaining({
               id: "explicit.stat_3291658075", // #% increased Cold Damage
@@ -519,11 +514,14 @@ test("chest3 - searches all six desecrated modifiers and keeps the implicit sepa
   const query = getSearchQuery(chest3, stats);
   expect(query.filters.type_filters.filters.category.option).toBe("armour.chest");
   expect(query.stats).toHaveLength(3);
-  // Two API stats share the Spirit text, so either one may match.
-  expect(query.stats.find(group => group.type === "count")).toEqual({
-    type: "count",
-    filters: expect.arrayContaining([spirit, { ...spirit, id: "explicit.stat_2704225257" }]),
-    value: { min: 1 },
+  // Two API stats share the Spirit text, so their sum is searched.
+  expect(query.stats.find(group => group.type === "weight2")).toEqual({
+    type: "weight2",
+    filters: expect.arrayContaining([
+      { id: spirit.id, value: { weight: 1 } },
+      { id: "explicit.stat_2704225257", value: { weight: 1 } },
+    ]),
+    value: spirit.value,
   });
   const andGroup = query.stats.find(group => group.type === "and");
   expect(andGroup.filters).toEqual(expect.arrayContaining([...andFilters, runeFilter]));
@@ -580,7 +578,7 @@ test("staff1 - caster staff with spell damage weighted group", () => {
   expect(query.stats).toEqual(
     expect.arrayContaining([
       expect.objectContaining({
-        type: "weight",
+        type: "weight2",
         filters: expect.arrayContaining([
           // Found spell damage stats - enabled
           expect.objectContaining({
@@ -593,26 +591,26 @@ test("staff1 - caster staff with spell damage weighted group", () => {
             value: { weight: 1, min: 137 },
             disabled: false,
           }),
-          // Missing spell damage stats - disabled
+          // Missing spell damage stats - enabled without a minimum
           expect.objectContaining({
             id: "explicit.stat_3962278098", // #% increased Fire Damage
             value: { weight: 1 },
-            disabled: true,
+            disabled: false,
           }),
           expect.objectContaining({
             id: "explicit.stat_2231156303", // #% increased Lightning Damage
             value: { weight: 1 },
-            disabled: true,
+            disabled: false,
           }),
           expect.objectContaining({
             id: "explicit.stat_736967255", // #% increased Chaos Damage
             value: { weight: 1 },
-            disabled: true,
+            disabled: false,
           }),
           expect.objectContaining({
             id: "explicit.stat_2768835289", // #% increased Spell Physical Damage
             value: { weight: 1 },
-            disabled: true,
+            disabled: false,
           }),
         ]),
         value: { min: 177 }, // 40 + 137 = 177
@@ -639,19 +637,14 @@ test("staff1 - caster staff with spell damage weighted group", () => {
     ])
   );
 
-  // Intelligence should be in attribute weighted group
+  // Attributes count toward the total attributes pseudo stat
   expect(query.stats).toEqual(
     expect.arrayContaining([
       expect.objectContaining({
-        type: "weight",
+        type: "and",
         filters: expect.arrayContaining([
-          expect.objectContaining({
-            id: "explicit.stat_328541901", // # to Intelligence
-            value: { weight: 1, min: 10 },
-            disabled: false,
-          }),
+          { id: "pseudo.pseudo_total_attributes", value: { min: 10 } },
         ]),
-        value: { min: 10 },
       }),
     ])
   );
@@ -700,19 +693,14 @@ test("staff2 - caster staff with gain as extra damage weighted group", () => {
     ])
   );
 
-  // Intelligence should be in attribute weighted group
+  // Attributes count toward the total attributes pseudo stat
   expect(query.stats).toEqual(
     expect.arrayContaining([
       expect.objectContaining({
-        type: "weight",
+        type: "and",
         filters: expect.arrayContaining([
-          expect.objectContaining({
-            id: "explicit.stat_328541901", // # to Intelligence
-            value: { weight: 1, min: 25 },
-            disabled: false,
-          }),
+          { id: "pseudo.pseudo_total_attributes", value: { min: 25 } },
         ]),
-        value: { min: 25 },
       }),
     ])
   );

@@ -9,9 +9,9 @@ type PostedFilter = {
 };
 
 test.each([
-  ["focus", "Behemoth Weaver", "armour.focus", 7],
+  ["focus", "Behemoth Weaver", "armour.focus", 10],
   ["belt", "Anarchy Lash", "accessory.belt", 8],
-])("pasting the advanced %s submits every item modifier to the trade API", async (fixture, title, category, count) => {
+])("pasting the advanced %s submits every item modifier and skill level alternative to the trade API", async (fixture, title, category, count) => {
   const itemText = await Bun.file(`tests/fixtures/${fixture}-advanced.txt`).text();
   const requests: Array<{ url: string; init?: RequestInit }> = [];
   const values = new Map([["lscache-trade2state", JSON.stringify({ status: "online" })]]);

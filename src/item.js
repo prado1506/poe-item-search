@@ -3,6 +3,31 @@ import { buildTypeFilters, getCategoryFromItemText } from "./itemClass.js";
 import { normalizeItemText } from "./itemNormalizer.js";
 import { buildPropertyFilters } from "./itemProperties.js";
 
+// How many attributes each stat adds to the "+# total to Attributes" pseudo stat.
+const ATTRIBUTE_COUNTS = {
+  stat_4080418644: 1, // Strength
+  stat_3261801346: 1, // Dexterity
+  stat_328541901: 1, // Intelligence
+  stat_1535626285: 2, // Strength and Intelligence
+  stat_538848803: 2, // Strength and Dexterity
+  stat_2300185227: 2, // Dexterity and Intelligence
+  stat_1379411836: 3, // all Attributes
+  stat_2897413282: 3, // all Attributes
+};
+
+// Interchangeable "# to Level of all ... Skills" stats: any of them may match.
+const SKILL_LEVEL_IDS = [
+  "explicit.stat_124131830", // Spell
+  "explicit.stat_9187492", // Melee
+  "explicit.stat_3035140377", // Attack
+  "explicit.stat_1202301673", // Projectile
+];
+
+function getAttributeCount(stat) {
+  const [type, key] = normalizeStatIdToExplicit(stat.id).split(".");
+  return ["explicit", "implicit"].includes(type) ? ATTRIBUTE_COUNTS[key] ?? 0 : 0;
+}
+
 export function getSearchQuery(item, stats, { poe2 = true } = {}) {
   const query = {};
 
@@ -50,8 +75,12 @@ export function getSearchQuery(item, stats, { poe2 = true } = {}) {
 
   const allMatched = matchStatsOnItem(item, regexStats);
   // Stats whose text belongs to several API ids are searched as "any of these".
-  const matched = allMatched.filter((stat) => !stat.alternativeIds);
-  const ambiguousStats = allMatched.filter((stat) => stat.alternativeIds);
+  const attributeStats = allMatched.filter((stat) => getAttributeCount(stat) > 0);
+  const isSkillLevel = (stat) => SKILL_LEVEL_IDS.includes(normalizeStatIdToExplicit(stat.id));
+  const skillLevelStats = allMatched.filter(isSkillLevel);
+  const searchable = allMatched.filter((stat) => getAttributeCount(stat) === 0 && !isSkillLevel(stat));
+  const matched = searchable.filter((stat) => !stat.alternativeIds);
+  const ambiguousStats = searchable.filter((stat) => stat.alternativeIds);
 
   // ✨ NOVO: Detectar runas
   const runeStats = matched.filter(stat =>
@@ -125,16 +154,6 @@ export function getSearchQuery(item, stats, { poe2 = true } = {}) {
     normalizeStatIdToExplicit(stat.id) === "explicit.stat_2901986750" // to all Elemental Resistances
   );
 
-  const attributeStats = nonRuneStats.filter(stat => {
-    const normalizedId = normalizeStatIdToExplicit(stat.id);
-    return normalizedId === "explicit.stat_4080418644" || // Strength
-      normalizedId === "explicit.stat_3261801346" || // Dexterity
-      normalizedId === "explicit.stat_328541901" || // Intelligence
-      normalizedId === "explicit.stat_1535626285" || // Strength and Intelligence
-      normalizedId === "explicit.stat_538848803" || // Strength and Dexterity
-      normalizedId === "explicit.stat_2300185227"; // Dexterity and Intelligence
-  });
-
   const spellDamageStats = nonRuneStats.filter((stat) =>
     spellDamageExplicitIds.includes(normalizeStatIdToExplicit(stat.id))
   );
@@ -165,9 +184,6 @@ export function getSearchQuery(item, stats, { poe2 = true } = {}) {
 
   const nonResistanceStats = nonRuneStats.filter(stat =>
     !resistanceExplicitIds.includes(normalizeStatIdToExplicit(stat.id)) &&
-    normalizeStatIdToExplicit(stat.id) !== "explicit.stat_4080418644" &&
-    normalizeStatIdToExplicit(stat.id) !== "explicit.stat_3261801346" &&
-    normalizeStatIdToExplicit(stat.id) !== "explicit.stat_328541901" &&
     !spellDamageExplicitIds.includes(normalizeStatIdToExplicit(stat.id)) &&
     !gainExtraDamageExplicitIds.includes(normalizeStatIdToExplicit(stat.id)) &&
     !attacksGainExtraDamageExplicitIds.includes(normalizeStatIdToExplicit(stat.id))
@@ -178,7 +194,7 @@ export function getSearchQuery(item, stats, { poe2 = true } = {}) {
   const statsArray = [];
 
   // Add non-resistance stats as an "and" filter
-  if (nonResistanceStatsWithoutLife.length > 0 || runeStats.length > 0) {
+  if (nonResistanceStatsWithoutLife.length > 0 || runeStats.length > 0 || attributeStats.length > 0) {
     const nonResistanceFilters = nonResistanceStatsWithoutLife.map((stat) => {
       const disabled =
         elementalAttackDamageStats.some(
@@ -219,13 +235,11 @@ export function getSearchQuery(item, stats, { poe2 = true } = {}) {
       });
     }
 
-    // Se attributes estão disabled, adicionar pseudo-stat
-    if (attributeStats.length > 0 && elementalAttackDamageStats.length > 0) {
-      let totalAttributes = 0;
-      attributeStats.forEach(stat => {
-        totalAttributes += parseInt(stat.value.min);
-      });
-
+    // All attribute modifiers become one total, however they are split on the item
+    if (attributeStats.length > 0) {
+      const totalAttributes = attributeStats.reduce(
+        (total, stat) => total + parseInt(stat.value?.min ?? 0) * getAttributeCount(stat), 0
+      );
       nonResistanceFilters.push({
         id: "pseudo.pseudo_total_attributes",
         value: { min: totalAttributes },
@@ -346,57 +360,16 @@ export function getSearchQuery(item, stats, { poe2 = true } = {}) {
     });
   }
 
-  // Add attribute stats as a weighted filter if any exist
-  if (attributeStats.length > 0) {
-    const attributeFilters = [];
-    const attributeIds = {
-      strength: "explicit.stat_4080418644",
-      dexterity: "explicit.stat_3261801346",
-      intelligence: "explicit.stat_328541901",
-    };
-
-    let totalWeight = 0;
-    attributeStats.forEach((stat) => {
-      const value = parseInt(stat.value.min);
-
-      // ✅ NOVO: Detectar múltiplos atributos no mesmo mod
-      const attributesInText = getAttributesFromText(stat.text);
-      const attributeCount = attributesInText.length > 0 ? attributesInText.length : 1;
-
-      const adjustedValue = value * attributeCount;
-      totalWeight += adjustedValue;
-
-      attributeFilters.push({
-        id: normalizeStatIdToExplicit(stat.id),
-        value: { weight: attributeCount, min: value },
-        disabled: false,
-      });
+  if (skillLevelStats.length > 0) {
+    const foundIds = skillLevelStats.map((stat) => normalizeStatIdToExplicit(stat.id));
+    statsArray.push({
+      type: "count",
+      filters: [
+        ...skillLevelStats.map((stat, index) => ({ id: foundIds[index], value: stat.value })),
+        ...SKILL_LEVEL_IDS.filter((id) => !foundIds.includes(id)).map((id) => ({ id })),
+      ],
+      value: { min: foundIds.length },
     });
-
-    Object.values(attributeIds).forEach((id) => {
-      if (!attributeStats.find((stat) => stat.id === id)) {
-        attributeFilters.push({
-          id,
-          value: { weight: 1 },
-          disabled: true,
-        });
-      }
-    });
-
-    // 👉 aqui está a regra: só “mata” o grupo quando tiver elemental + físico
-    const hasBothAttackBlocks =
-      elementalAttackDamageStats.length > 0 &&
-      physicalAttackDamageStats.length > 0;
-
-    if (!hasBothAttackBlocks) {
-      statsArray.push({
-        type: "weight",
-        filters: hasBothAttackBlocks
-          ? attributeFilters.map((f) => ({ ...f, disabled: true }))
-          : attributeFilters,
-        value: { min: totalWeight },
-      });
-    }
   }
 
   // Add spell damage stats as a weighted filter if any exist
@@ -423,13 +396,13 @@ export function getSearchQuery(item, stats, { poe2 = true } = {}) {
         spellDamageFilters.push({
           id,
           value: { weight: 1 },
-          disabled: true,
+          disabled: false,
         });
       }
     });
 
     statsArray.push({
-      type: "weight",
+      type: "weight2",
       filters: spellDamageFilters,
       value: { min: totalWeight },
     });
@@ -508,15 +481,12 @@ export function getSearchQuery(item, stats, { poe2 = true } = {}) {
   }
 
   ambiguousStats.forEach((stat) => {
-    const isRune = stat.type === "augment";
-    statsArray.push({
-      type: "count",
-      filters: [stat.id, ...stat.alternativeIds].map((id) => ({
-        id: isRune ? normalizeStatIdToRune(id) : normalizeStatIdToExplicit(id),
-        ...(stat.value && { value: stat.value }),
-      })),
-      value: { min: 1 },
-    });
+    const toId = stat.type === "augment" ? normalizeStatIdToRune : normalizeStatIdToExplicit;
+    const ids = [stat.id, ...stat.alternativeIds].map(toId);
+    // Fixed modifiers have no roll to add up, so any one of them has to exist.
+    statsArray.push(stat.value
+      ? { type: "weight2", filters: ids.map((id) => ({ id, value: { weight: 1 } })), value: stat.value }
+      : { type: "count", filters: ids.map((id) => ({ id })), value: { min: 1 } });
   });
 
   query.stats = statsArray;
@@ -702,17 +672,6 @@ function extractEquipmentStats(item) {
   }
 
   return Object.keys(equipment).length > 0 ? equipment : null;
-}
-
-function getAttributesFromText(text) {
-  const attributes = [];
-  const lowerText = text.toLowerCase();
-
-  if (lowerText.includes("strength")) attributes.push("strength");
-  if (lowerText.includes("dexterity")) attributes.push("dexterity");
-  if (lowerText.includes("intelligence")) attributes.push("intelligence");
-
-  return attributes;
 }
 
 export function matchStatsOnItem(item, stats) {

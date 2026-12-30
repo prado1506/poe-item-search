@@ -63,7 +63,8 @@ describe("rarity-aware item searches", () => {
     expect(query).toEqual(getSearchQuery(rareFocus.replace("Item Level: 79", "Item Level: 86"), stats, { poe2 }));
     expect(query.filters).toEqual({ type_filters: { filters: { category: { option: "armour.focus" } } }, ...(poe2 && { equipment_filters: { filters: { es: { min: 143 } }, disabled: false } }) });
     expect(query.type).toBeUndefined();
-    expect(query.stats[0].filters).toHaveLength(7);
+    expect(query.stats[0].filters).toHaveLength(6);
+    expect(query.stats[1].filters[0]).toEqual({ id: "explicit.stat_124131830", value: { min: "2" } });
   });
 
   test.each(["Normal", "Magic"])("PoE1 puts %s item level in Miscellaneous without losing rarity or category", async (rarity) => {
